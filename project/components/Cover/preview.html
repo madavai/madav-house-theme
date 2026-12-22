@@ -1,0 +1,25 @@
+<!-- @dsCard height=300 -->
+<style>
+  .cover { position: relative; width: 960px; height: 300px; overflow: hidden; background: var(--canvas); }
+  .cover svg { position: absolute; inset: 0; display: block; max-width: none; }
+  .cover .tile { rx: var(--radius); }
+  .cover .a { fill: var(--accent); } .cover .b { fill: var(--accent-down); } .cover .c { fill: var(--text); } .cover .d { fill: var(--accent-tint); }
+  .cover .dot { fill: var(--canvas); r: calc(var(--dot) / 2); }
+  .cover .words { position: absolute; left: var(--space-6); bottom: var(--space-6); width: 440px; }
+  .cover .name { font-family: var(--font-title); font-weight: var(--weight-medium); font-size: 120px; line-height: 0.9; color: var(--text); margin: 0; }
+  .cover .tag { font-family: var(--font-reading); font-size: var(--size-text); line-height: var(--line-height); color: var(--text-2); margin: var(--space-4) 0 0; }
+</style>
+<div class="cover">
+<svg viewBox="0 0 960 300" width="960" height="300" aria-hidden="true">
+  <!-- Blocks: accent 232x232 (six control heights and their gaps), accent-down 192x112, text 112x112, accent-tint 72x112.
+       Arrangement: one tall accent slab with three satellites, flush on a grid of control (32px) cells a space-2 (8px) gap apart.
+       Pattern: a dot grid - "every size is so many units of the one scale" - the status dot (dot, 8px) cut out of the slab in canvas, one to a cell.
+       Steps and radii: control, space-2, dot; every corner radius. -->
+  <rect class="tile a" x="520" y="34" width="232" height="232"/>
+  <rect class="tile b" x="760" y="34" width="192" height="112"/>
+  <rect class="tile c" x="760" y="154" width="112" height="112"/>
+  <rect class="tile d" x="880" y="154" width="72" height="112"/>
+  <circle class="dot" cx="536" cy="50"/><circle class="dot" cx="576" cy="50"/><circle class="dot" cx="616" cy="50"/><circle class="dot" cx="656" cy="50"/><circle class="dot" cx="696" cy="50"/><circle class="dot" cx="736" cy="50"/><circle class="dot" cx="536" cy="90"/><circle class="dot" cx="576" cy="90"/><circle class="dot" cx="616" cy="90"/><circle class="dot" cx="656" cy="90"/><circle class="dot" cx="696" cy="90"/><circle class="dot" cx="736" cy="90"/><circle class="dot" cx="536" cy="130"/><circle class="dot" cx="576" cy="130"/><circle class="dot" cx="616" cy="130"/><circle class="dot" cx="656" cy="130"/><circle class="dot" cx="696" cy="130"/><circle class="dot" cx="736" cy="130"/><circle class="dot" cx="536" cy="170"/><circle class="dot" cx="576" cy="170"/><circle class="dot" cx="616" cy="170"/><circle class="dot" cx="656" cy="170"/><circle class="dot" cx="696" cy="170"/><circle class="dot" cx="736" cy="170"/><circle class="dot" cx="536" cy="210"/><circle class="dot" cx="576" cy="210"/><circle class="dot" cx="616" cy="210"/><circle class="dot" cx="656" cy="210"/><circle class="dot" cx="696" cy="210"/><circle class="dot" cx="736" cy="210"/><circle class="dot" cx="536" cy="250"/><circle class="dot" cx="576" cy="250"/><circle class="dot" cx="616" cy="250"/><circle class="dot" cx="656" cy="250"/><circle class="dot" cx="696" cy="250"/><circle class="dot" cx="736" cy="250"/>
+</svg>
+  <div class="words"><p class="name">Madav</p><p class="tag">The one design every Madav screen follows.</p></div>
+</div>

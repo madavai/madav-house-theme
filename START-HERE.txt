@@ -1,0 +1,38 @@
+MADAV HOUSE THEME - a design system for Claude
+Theme as of 19 November 2026.
+
+WHAT THIS FILE IS
+One file, Madav-House-Theme.zip, that holds the whole Madav House theme
+in the form Claude keeps a design system in: the colours for the dark
+and light faces, the fonts, the sizes, spacing and corners, the M and
+the MADAV word, the House rules in your own words, and live examples of
+every object.
+
+HOW TO ADD IT TO ANOTHER CLAUDE ACCOUNT
+1. Sign in to that account. The Claude desktop app works best.
+2. Start a new session and attach Madav-House-Theme.zip (do not unzip
+   it yourself).
+3. Paste this message and send it:
+
+   Unzip the attached file and follow its IMPORT.md exactly. Add this
+   design system to my account as it is, named "Madav House Theme".
+   Change nothing in it.
+
+4. Claude gives you a link when it is done. Open it and check that it
+   shows your colours, fonts and the two logos.
+5. Make it the default design system for that account, so every new
+   deck, design and page starts from it.
+
+Repeat steps 1 to 5 in each account. The same file works every time.
+
+GOOD TO KNOW
+- Claude's design system page cannot take a .zip dropped straight onto
+  it. That is why the file goes to Claude in a session, which unpacks it
+  and files every piece in its place.
+- This is a copy. Changing it in Claude does not change Madav's code,
+  and a later change to the theme in the code needs a new copy of this
+  file.
+- The colours, sizes, style sheets and the rule book are as the code had
+  them on 19 November 2026. The live examples were built on 9 November
+  2026; a few small pieces added to session screens since then are
+  styled but not shown as examples.

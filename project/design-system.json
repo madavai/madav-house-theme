@@ -1,0 +1,49 @@
+{
+ "v": 3,
+ "layout": "files",
+ "createdOnFiles": {
+  "v": 1,
+  "at": "2026-11-10T05:05:54Z"
+ },
+ "title": "Madav",
+ "namespace": "Madav",
+ "libraries": [],
+ "sections": {},
+ "groups": [
+  "Logos"
+ ],
+ "assetGroups": {
+  "Logos": {
+   "name": "Logos",
+   "tile": "l",
+   "order": [
+    "m.png",
+    "wordmark.png"
+   ],
+   "files": {
+    "m.png": {
+     "name": "m.png",
+     "blob": "930e2d790bb520f9b350779b642ab52b",
+     "size": 18023,
+     "type": "image/png"
+    },
+    "wordmark.png": {
+     "name": "wordmark.png",
+     "blob": "1ab93434c24d2c177d1608ed91a21c46",
+     "size": 10815,
+     "type": "image/png"
+    }
+   }
+  }
+ },
+ "blobs": {},
+ "docs": {
+  "sections": []
+ },
+ "lastChange": {
+  "by": "Chaithru",
+  "at": "2026-11-10T05:05:54Z",
+  "via": "Cowork",
+  "note": "Built from the Madav House theme in MadavCC (packages/ui), read only."
+ }
+}
