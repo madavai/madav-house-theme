@@ -1,6 +1,6 @@
 Madav is one design, the Madav House theme: eight rules, one file of values, one closed set of objects. Every Madav screen is composed from the objects; a screen never sets a colour, a font, a size, a corner, a shadow or motion of its own. Build with the objects in the bundle and name tokens; never write a value.
 
-This system mirrors the code. The values are written in one place, `packages/ui/src/design/tokens.json` in the MadavCC repository, and the design changes only there, on the owner's word. A value edited here does not change the code, and the component previews keep the code's own values.
+This system mirrors the code. The values are written in one place, `packages/ui/src/design/tokens.json` in the madavai repository, and the design changes only there, on the owner's word. A value edited here does not change the code, and the component previews keep the code's own values.
 
 ## Content fundamentals
 
@@ -74,7 +74,7 @@ One ease (`ease`) and two speeds (`fast` for a tint or an edge, `normal` for a f
 
 ## The objects
 
-A screen is composed only from the objects, grouped as the reference groups them: Buttons, Chips, Fields, ModelList, ThemeColoursAndWords, Marks, Faces, TestPieces, Words, CardsRowsTables, Progress, Transcript, AgentMessages, Frame, SessionPanel, WaitingCard, and Phone. Each card under Components shows the reference's own examples; `components/index.d.ts` lists every object's props. A part with no object is not drawn: say what is missing.
+A screen is composed only from the objects, grouped as the reference groups them: Buttons, Chips, Fields, ModelList, ThemeColoursAndWords, Marks, Faces, TestPieces, Words, CardsRowsTables, Dashboard, Progress, Transcript, AgentMessages, Frame, SessionPanel, WaitingCard, and Phone. Each card under Components shows the reference's own examples; `components/index.d.ts` lists every object's props. A part with no object is not drawn: say what is missing.
 
 To use them in a page, load `components/bundle.css`, then `components/bundle.js`. The bundle sets `window.Madav` and carries its own React:
 
@@ -99,4 +99,4 @@ The phone pages are the same objects under `data-phone` on the page's root: the 
 
 ## Not carried as tokens
 
-Four values of the code have no token here because they are not single colours or sizes: `hues` (the colour picker's hue bar), `channel-linkedin` and `apple-logo` (their makers' files), `apple-blend`. They stand in `components/bundle.css`. The code's `--font` is `font-reading` here. The House theme's full book, in the owner's words, is the next section.
+Seven values of the code have no token here because they are not single colours or sizes: `hues` (the colour picker's hue bar), `glow` (the sign-in page's glow), `channel-linkedin`, `apple-logo` and `apple-logo-off` (their makers' files), `apple-blend` and `apple-blend-off`. They stand in `components/bundle.css`. The code's `--font` is `font-reading` here. The House theme's full book, in the owner's words, is the next section.
