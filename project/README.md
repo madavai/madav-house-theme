@@ -1,6 +1,6 @@
 Madav is one design, the Madav House theme: eight rules, one file of values, one closed set of objects. Every Madav screen is composed from the objects; a screen never sets a colour, a font, a size, a corner, a shadow or motion of its own. Build with the objects in the bundle and name tokens; never write a value.
 
-This system mirrors the code. The values are written in one place, `packages/ui/src/design/tokens.json` in the madavai repository, and the design changes only there, on the owner's word. A value edited here does not change the code, and the component previews keep the code's own values.
+This system mirrors the code. For now it is ahead of Madav's own screens by five looks, on the owner's word of 27 December 2026: lighter menus and windows in the dark face, the card under the pointer, the table, the chart style, and the pulse and counting figure. They stand in the madavai repository on the branch `claude/house-theme-from-studio` and reach Madav when it is merged; until then a publishing from its main would take them out again. The values are written in one place, `packages/ui/src/design/tokens.json` in the madavai repository, and the design changes only there, on the owner's word. A value edited here does not change the code, and the component previews keep the code's own values.
 
 ## Content fundamentals
 
@@ -99,4 +99,4 @@ The phone pages are the same objects under `data-phone` on the page's root: the 
 
 ## Not carried as tokens
 
-Seven values of the code have no token here because they are not single colours or sizes: `hues` (the colour picker's hue bar), `glow` (the sign-in page's glow), `channel-linkedin`, `apple-logo` and `apple-logo-off` (their makers' files), `apple-blend` and `apple-blend-off`. They stand in `components/bundle.css`. The code's `--font` is `font-reading` here. The House theme's full book, in the owner's words, is the next section.
+Eight values of the code have no token here because they are not single colours or sizes: `hues` (the colour picker's hue bar), `glow` (the sign-in page's glow), `chart-shade` (the shading across a chart's bars), `channel-linkedin`, `apple-logo` and `apple-logo-off` (their makers' files), `apple-blend` and `apple-blend-off`. They stand in `components/bundle.css`. The code's `--font` is `font-reading` here. The House theme's full book, in the owner's words, is the next section.

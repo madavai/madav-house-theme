@@ -3,6 +3,7 @@
 /* ---- tokens.css ---- */
 /* tokens.css - generated from tokens.json by scripts/tokens.mjs; never edited by hand. */
 :root {
+  --halo: color-mix(in srgb, var(--accent) 22%, transparent);
   --accent-down: color-mix(in srgb, var(--accent) 80%, #000);
   --selection: color-mix(in srgb, var(--accent) 30%, transparent);
   --accent: #06AEFE;
@@ -124,6 +125,8 @@
   --ease: cubic-bezier(0.33, 0.02, 0.2, 1);
   --spin: 0.9s;
   --breath: 2.6s;
+  --pulse: 1600ms;
+  --count: 700ms;
   --breath-low: 0.55;
   --faded: 0.45;
   --z-menu: 100;
@@ -134,11 +137,14 @@
   --font-serif: "Source Serif 4", Georgia, "Times New Roman", serif;
   --drawer: calc(var(--unit) * 180);
   --chart: calc(var(--unit) * 60);
+  --chart-shade: linear-gradient(to right, rgba(255, 255, 255, 0.24), transparent 45%, rgba(0, 0, 0, 0.16));
   --chart-line: calc(var(--unit) * 0.5);
 }
 :root, [data-theme="dark"] {
   --canvas: rgb(23, 21, 18);
   --panel: rgb(32, 31, 28);
+  --float: rgb(46, 44, 40);
+  --float-line: rgba(233, 228, 220, 0.3);
   --tab-on: var(--canvas);
   --tint: rgba(233, 228, 220, 0.07);
   --raise: rgba(233, 228, 220, 0.07);
@@ -165,7 +171,7 @@
   --bad-tint: color-mix(in srgb, var(--bad) 10%, transparent);
   --shadow: 0 calc(var(--unit) * 3) calc(var(--unit) * 8) rgba(0, 0, 0, 0.45);
   --shadow-rest: inset 0 calc(var(--unit) * 0.25) 0 rgba(233, 228, 220, 0.05), 0 calc(var(--unit) * 0.75) calc(var(--unit) * 1.5) rgba(0, 0, 0, 0.35);
-  --scrim: rgba(12, 11, 9, 0.6);
+  --scrim: rgba(0, 0, 0, 0.62);
   --veil: color-mix(in srgb, var(--canvas) 72%, transparent);
   --scroll: rgba(233, 228, 220, 0.12);
   --scroll-hover: rgba(233, 228, 220, 0.2);
@@ -180,6 +186,8 @@
 [data-theme="light"] {
   --canvas: rgb(252, 251, 248);
   --panel: rgb(255, 255, 255);
+  --float: var(--panel);
+  --float-line: var(--line);
   --tab-on: var(--panel);
   --tint: rgba(62, 55, 42, 0.05);
   --raise: transparent;
@@ -295,7 +303,7 @@ em, i { font-style: normal; }
 
 /* Reduced motion: every duration zeroed stands all motion down. */
 @media (prefers-reduced-motion: reduce) {
-  :root { --fast: 0ms; --normal: 0ms; --spin: 0ms; --breath: 0ms; }
+  :root { --fast: 0ms; --normal: 0ms; --spin: 0ms; --breath: 0ms; --pulse: 0ms; --count: 0ms; }
 }
 
 /* Madav Next's own pieces. */
@@ -305,11 +313,11 @@ em, i { font-style: normal; }
 
 /* ---- objects/surface.css ---- */
 /* surface.css - the box every boxed object stands on: the panel, the hairline, the corner, the resting shadow.
-   .at-box shows; .at-press is pressed - the accent tint under the pointer and while held, the accent edge when chosen, faded when disabled. */
+   .at-box shows; .at-press is pressed - the accent tint under the pointer and while held (a card its edge and glow, tile.css), the accent edge when chosen, faded when disabled. */
 .at-box, .at-press { border: 1px solid var(--line); border-radius: var(--radius); background-color: var(--panel); box-shadow: var(--shadow-rest); }
 :is(.at-box, .at-press, dialog, [popover], [role=dialog]) :is(.at-box, .at-press):not(:where(.primary, .apple, .at-check)) { background-image: linear-gradient(var(--raise), var(--raise)); }   /* a box in a box steps forward; a fill or a check keeps its own */
 .at-press { cursor: pointer; transition: border-color var(--fast) var(--ease), background-color var(--fast) var(--ease), color var(--fast) var(--ease); }
-.at-press:is(:hover, :active):not(:disabled, [aria-disabled="true"], .at-inert) { background-image: linear-gradient(var(--accent-tint), var(--accent-tint)); }
+.at-press:is(:hover, :active):not(:disabled, [aria-disabled="true"], .at-inert, .at-tile) { background-image: linear-gradient(var(--accent-tint), var(--accent-tint)); }
 :is(.at-box, .at-press):is(.on, [aria-pressed="true"], [aria-selected="true"], [aria-current]) { border-color: var(--accent); }
 .at-press:is(:disabled, [aria-disabled="true"]) { opacity: var(--faded); cursor: default; }
 .at-press.at-inert { cursor: default; }
@@ -367,7 +375,7 @@ em, i { font-style: normal; }
   color: var(--text);
 }
 .at-btn > svg { width: var(--icon); height: var(--icon); }
-.at-btn > span { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+.at-btn > span { min-width: 0; overflow: hidden; text-overflow: ellipsis; padding-block: var(--space-1); margin-block: calc(-1 * var(--space-1)); }   /* cut with "…", below the letters' tails */
 .at-btn.primary { background-color: var(--accent); border-color: var(--accent); color: var(--on-accent); }
 .at-btn.primary:is(.on, [aria-pressed="true"]) { border-color: var(--accent); }
 .at-btn.danger { color: var(--bad); }
@@ -625,6 +633,10 @@ button.at-avatar:hover { border-color: var(--accent); }
    two lines at most, chips, a foot a control high at least; the deck (equal columns) and the band (equal tiles, two a
    row on the phone). A deck as a list: one box, a card a row, ruled as rows are, sharing their columns. */
 .at-tile { display: flex; flex-direction: column; gap: var(--space-2); min-width: 0; padding: var(--card-padding); text-align: left; color: var(--text); }
+.at-tile.at-press { outline: calc(var(--unit) * 0.75) solid transparent; transition: border-color var(--fast) var(--ease), outline-color var(--fast) var(--ease); }
+.at-tile.at-press:is(:hover, :active):where(:not(.on)) { border-color: var(--accent); outline-color: var(--halo); }   /* its ground stays: the accent edge and a glow */
+.at-tile.at-press:focus-visible { outline: 2px solid var(--accent); }
+.at-tile.on { background-image: linear-gradient(var(--accent-tint), var(--accent-tint)); }   /* chosen: edge and tint, no glow */
 .at-tile-head { display: flex; align-items: center; gap: var(--space-3); min-width: 0; }
 .at-tile-head > .at-tile-icon { flex: none; display: grid; place-items: center; width: var(--icon-box); height: var(--icon-box); color: var(--text-2); }
 .at-tile-icon > svg { width: var(--icon); height: var(--icon); }
@@ -651,6 +663,8 @@ button.at-avatar:hover { border-color: var(--accent); }
 :where(.at-deck).list > .at-tile { background-image: none; }   /* no box in a box; tinted under the pointer */
 .at-deck.list > .at-tile:has(> .at-tile-head > .at-avatars) { grid-template-areas: "mark mark chips foot" "name name chips foot" "sub sub chips foot"; }
 .at-deck.list > .at-tile + .at-tile { border-top: 1px solid var(--line); }
+.at-deck.list > .at-tile.at-press:is(:hover, :active) { background-image: linear-gradient(var(--accent-tint), var(--accent-tint)); }   /* a row: the tint, no glow */
+.at-deck.list > .at-tile.at-press:not(:focus-visible) { outline-color: transparent; } .at-deck.list > .at-tile.at-press { outline-offset: calc(-1 * var(--space-half)); }
 .at-deck.list > .at-tile.on { background-color: var(--tint); }
 .at-deck.list > .at-tile > .at-tile-head { display: contents; }
 .at-deck.list .at-tile-name { grid-area: name; }
@@ -660,6 +674,14 @@ button.at-avatar:hover { border-color: var(--accent); }
 .at-deck.list > .at-tile > :not(.at-tile-head, .at-tile-name, .at-tile-sub, .at-tile-chips, .at-tile-foot) { grid-column: 2 / -1; }
 :is(.at-deck.list > .at-tile, .at-deck.list .at-tile-head) > :first-child:not(.at-tile-head, .at-tile-name, .at-tile-sub, .at-tile-chips, .at-tile-foot) { grid-area: mark; margin-right: var(--space-3); }
 .at-deck.list .at-tile-head > .at-avatars:first-child { margin-right: 0; }
+
+/* narrow (Deck measures it): a row no longer fits on one line, so its chips, then its foot, go under all its words, anything else in its place */
+.at-deck.list.narrow { grid-template-columns: auto minmax(0, 1fr) 0 max-content; }
+.at-deck.list.narrow > .at-tile { grid-template-areas: "mark name name name" "mark sub sub sub"; }
+.at-deck.list.narrow > .at-tile > :is(.at-tile-chips, .at-tile-foot) { grid-area: auto; grid-column: 2 / -1; order: 1; margin: var(--space-1) 0 0; justify-content: flex-start; }
+.at-deck.list.narrow > .at-tile > .at-tile-foot { order: 2; margin-top: var(--space-2); flex-wrap: wrap; }
+.at-deck.list.narrow > .at-tile:has(> .at-tile-head > .at-avatars, > .at-row:first-child) { grid-template-areas: "mark mark mark mark" "name name name name" "sub sub sub sub"; }   /* led by a team's faces, or by a row of words: that line first, over its name */
+.at-deck.list.narrow > .at-tile:has(> .at-tile-head > .at-avatars, > .at-row:first-child) > :not(.at-tile-head) { grid-column: 1 / -1; }
 
 /* Views search: the search takes the row, its × at the end */
 :has(> .at-views-find) { flex: 1 1 auto; min-width: 0; }
@@ -726,8 +748,8 @@ button.at-avatar:hover { border-color: var(--accent); }
 
 
 /* ---- objects/table.css ---- */
-/* table.css - records in columns, in the box that scrolls sideways under its one bar (Sideways): the head in the small
-   medium words over a hairline, rows ruled and tinted under the pointer, the chosen one the tint. Cells: .num (right;
+/* table.css - records in columns, in the box that scrolls sideways under its one bar (Sideways): the head shaded, its
+   small words spaced, the sorted one in the accent on its line, rows ruled and tinted under the pointer, the chosen one the tint. Cells: .num (right;
    figures are Num), .wrap (may break), .trunc (cut with …), .name (the code font). */
 .at-sideways { display: flex; flex-direction: column; min-width: 0; overflow: clip; }
 .at-sideways-body { position: relative; z-index: 0; flex: 1 1 auto; min-width: 0; min-height: 0; overflow-x: auto; scrollbar-width: none; }
@@ -740,10 +762,9 @@ button.at-avatar:hover { border-color: var(--accent); }
 .at-tablewrap .at-table { width: max-content; min-width: 100%; }
 .at-tablewrap .at-table.fill { width: 100%; }
 .at-table { border-collapse: collapse; background: transparent; }
-.at-table thead th { position: sticky; top: 0; z-index: 1; padding: var(--space-2) var(--space-3); text-align: left; white-space: nowrap; background: var(--panel); border-bottom: 1px solid var(--line); font-weight: var(--weight-medium); font-size: var(--size-small); color: var(--text-2); }
+.at-table thead th { position: sticky; top: 0; z-index: 1; padding: var(--space-2) var(--space-3); text-align: left; white-space: nowrap; background: linear-gradient(transparent, var(--tint)), var(--panel); border-bottom: 1px solid var(--line-strong); font-weight: var(--weight-medium); font-size: var(--size-small); letter-spacing: 0.03em; color: var(--text-2); }
 .at-table tbody td { padding: var(--space-2) var(--space-3); vertical-align: middle; white-space: nowrap; border-bottom: 1px solid var(--line); font-size: var(--size-small); line-height: var(--line-height); color: var(--text); }
 .at-table tbody tr:last-child td { border-bottom: 0; }
-.at-table tr > :is(td, th) + :is(td, th) { border-left: 1px solid var(--line); }
 .at-table tbody tr:is(:hover, :active) td { background: var(--accent-tint); }
 .at-table tbody tr.on td { background: var(--tint); }
 .at-table tbody tr.go { cursor: pointer; }
@@ -753,14 +774,15 @@ button.at-avatar:hover { border-color: var(--accent); }
 .at-table td.name { font-family: var(--font-code); }
 .at-table td > .at-dot { margin-inline: auto; display: block; }
 .at-table td > .at-row { flex-wrap: nowrap; }
-.at-table th.sortable { cursor: pointer; user-select: none; }
-.at-table th.sortable:hover { color: var(--text); }
+.at-table th.sortable { cursor: pointer; user-select: none; outline-offset: calc(-1 * var(--space-half)); }
+.at-table th.sortable:not(.sorted):hover { color: var(--text); }
 .at-table tr.open td { border-bottom: 0; background: var(--tint); }
 .at-table tr.drawer td { padding: var(--space-4); white-space: normal; background: var(--tint); }
 
 /* Madav Next's own pieces. */
-.at-table th.sorted { color: var(--text); }
-.at-table th > .at-sort { display: inline-block; width: var(--icon); height: var(--icon); margin-left: var(--space-1); vertical-align: middle; color: var(--text-3); }
+.at-table th.sorted { color: var(--accent); }
+.at-table th.sorted::after { content: ""; position: absolute; inset: auto 0 0 0; height: calc(var(--space-half) * 1.5); background: var(--accent); }
+.at-table th > .at-sort { display: inline-block; width: var(--icon); height: var(--icon); margin-left: var(--space-1); vertical-align: middle; }
 
 
 /* ---- objects/pager.css ---- */
@@ -777,10 +799,9 @@ button.at-avatar:hover { border-color: var(--accent); }
 
 /* ---- objects/chart.css ---- */
 /* chart.css - figures over time, drawn by hand: the plot --chart high, its grid lines the hairline, the axes' words small
-   in the faint ink (the values at its left, the days under it), the line --chart-line thick and the ground under the
-   first series the accent's tint, bars square; its series in the meter's colours, in order (the accent, --part-2 to
-   --part-5, then the faint ink); under the pointer or the keyboard a line at the point (or the tint over a bar's band)
-   and the tip; a key of dots and names; the table folded under it. `spark`: the small line in a Stat, a control high. */
+   in the faint ink; a line one curve that never passes its figures, a dot at each; bars shaded across with round tops, their
+   figures over them while all have room; the series in the meter's colours, in order; under the pointer or the keyboard a
+   line at the point (or the tint over a bar's band) and the tip; a key; the table folded under it. `spark`: a Stat's line. */
 .at-chart { display: flex; flex-direction: column; gap: var(--space-2); min-width: 0; margin: 0; }
 .at-chart-none { display: grid; place-items: center; height: var(--chart); }
 .at-chart-plot { display: grid; grid-template-columns: auto minmax(0, 1fr); grid-template-rows: var(--chart) auto; column-gap: var(--space-2); }
@@ -791,18 +812,17 @@ button.at-avatar:hover { border-color: var(--accent); }
 .at-chart-draw > svg, .at-chart.spark > svg { display: block; width: 100%; height: 100%; overflow: visible; }
 .at-chart svg .grid { stroke: var(--line); stroke-width: 1px; vector-effect: non-scaling-stroke; }
 .at-chart svg .at { stroke: var(--line-strong); stroke-width: 1px; vector-effect: non-scaling-stroke; }
-.at-chart svg rect.at { stroke: none; fill: var(--tint); }
-.at-chart svg .stroke { fill: none; stroke-width: var(--chart-line); stroke-linejoin: round; stroke-linecap: round; vector-effect: non-scaling-stroke; }
+.at-chart svg .stroke { fill: none; stroke: currentColor; stroke-width: var(--chart-line); stroke-linejoin: round; stroke-linecap: round; vector-effect: non-scaling-stroke; }
 .at-chart svg .ground { stroke: none; fill: var(--accent-tint); }
-.at-chart svg .s0 { stroke: var(--accent); fill: var(--accent); }
-.at-chart svg .s1 { stroke: var(--part-2); fill: var(--part-2); }
-.at-chart svg .s2 { stroke: var(--part-3); fill: var(--part-3); }
-.at-chart svg .s3 { stroke: var(--part-4); fill: var(--part-4); }
-.at-chart svg .s4 { stroke: var(--part-5); fill: var(--part-5); }
-.at-chart svg .s5 { stroke: var(--text-3); fill: var(--text-3); }
-.at-chart svg g > .stroke { fill: none; }
-.at-chart svg g > .ground { fill: var(--accent-tint); }
-.at-chart svg rect:not(.at) { stroke: none; }
+.at-chart .s0 { color: var(--accent); } .at-chart .s1 { color: var(--part-2); } .at-chart .s2 { color: var(--part-3); }
+.at-chart .s3 { color: var(--part-4); } .at-chart .s4 { color: var(--part-5); } .at-chart .s5 { color: var(--text-3); }
+.at-chart svg .point { fill: none; stroke: currentColor; stroke-width: calc(var(--unit) * 1.5); stroke-linecap: round; vector-effect: non-scaling-stroke; }   /* a dot at each figure */
+.at-chart-bars { position: absolute; inset: 0; display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); }
+.at-chart-band { display: flex; min-width: 0; padding-inline: 20%; } .at-chart-band.at { background: var(--tint); }
+.at-chart-col { position: relative; flex: 1 1 0; min-width: 0; }
+.at-chart-bar { position: absolute; inset: 0; background: var(--chart-shade), currentColor; } .at-chart-bar.top { border-top-left-radius: var(--radius-small); border-top-right-radius: var(--radius-small); overflow: clip; }   /* a stack's lower parts stand in it */
+.at-chart-said { position: absolute; inset-inline: 0; height: 0; margin-top: calc(-1 * var(--space-half)); display: flex; justify-content: center; align-items: flex-end; white-space: nowrap; font-size: var(--size-small); line-height: var(--line-tight); font-variant-numeric: tabular-nums; color: var(--text-2); }   /* no height: its words stand on the bar */
+.at-chart-bars.tight .at-chart-said { visibility: hidden; }   /* no room side by side: the tip and the table say them */
 .at-chart-x { grid-column: 2; position: relative; height: calc(var(--size-small) * var(--line-tight) + var(--space-2)); font-size: var(--size-small); line-height: var(--line-tight); color: var(--text-3); }
 .at-chart-x > span { position: absolute; top: var(--space-2); width: 0; display: flex; justify-content: center; white-space: nowrap; }   /* no width: its words centred on its point */
 .at-chart-x > span.first { justify-content: flex-start; }
@@ -827,6 +847,7 @@ button.at-avatar:hover { border-color: var(--accent); }
 .at-stat-change.ok { color: var(--ok); }
 .at-stat-change.bad { color: var(--bad); }
 .at-stat > .at-chart.spark { margin-top: auto; }
+.at-stat > .at-stat-notice { align-self: flex-start; max-width: 100%; white-space: normal; line-height: var(--line-tight); padding-block: var(--space-half); }   /* its words whole, wrapping */
 
 
 /* ---- objects/heading.css ---- */
@@ -881,6 +902,8 @@ button.at-avatar:hover { border-color: var(--accent); }
 .at-or { display: flex; align-items: center; gap: var(--space-3); font-size: var(--size-small); color: var(--text-3); }
 .at-or::before, .at-or::after { content: ""; flex: 1; border-top: 1px solid var(--line); }
 .at-num.big { font-size: var(--size-title); font-weight: var(--weight-medium); line-height: var(--line-tight); color: var(--text); }
+.at-num[data-count] { position: relative; color: transparent; }
+.at-num[data-count]::after { content: attr(data-count); position: absolute; top: 0; left: 0; white-space: nowrap; color: var(--text-3); }   /* counting: faint until it is the figure, which the page holds from the start */
 
 
 /* ---- objects/tabs.css ---- */
@@ -935,7 +958,7 @@ button.at-avatar:hover { border-color: var(--accent); }
    then its number 1 to 9 (.at-keys); hairlines between groups; a stepper; a MenuList, its search at its foot; the suggestions; the dropdown, a <details>. */
 @counter-style at-key-none { system: cyclic; symbols: ""; } @counter-style at-key { system: extends decimal; range: 1 9; fallback: at-key-none; } .at-keys { counter-reset: at-key; }
 .at-keys :is(.at-menu-i, .at-key, button.at-btn):not(:disabled)::after { order: 8; flex: none; counter-increment: at-key; content: counter(at-key, at-key); font-size: var(--size-small); color: var(--text-3); font-variant-numeric: tabular-nums; } .at-keys button.at-btn.primary:not(:disabled)::after { color: inherit; }
-.at-menu { font-family: var(--font); position: absolute; z-index: var(--z-menu); min-width: var(--menu-min); max-width: var(--menu-max); width: max-content; white-space: normal; padding: var(--menu-padding); border: 1px solid var(--line); border-radius: var(--radius); background: var(--panel); box-shadow: var(--shadow); color: var(--text); }
+.at-menu { font-family: var(--font); position: absolute; z-index: var(--z-menu); min-width: var(--menu-min); max-width: var(--menu-max); width: max-content; white-space: normal; padding: var(--menu-padding); --raise: transparent; border: 1px solid var(--float-line); border-radius: var(--radius); background: var(--float); box-shadow: var(--shadow); color: var(--text); }
 .at-menu.right { right: 0; }
 .at-menu:popover-open { position: fixed; margin: 0; max-height: var(--menu-cap); overflow-y: auto; }
 .at-menu > .at-menu-l { padding: var(--space-2) var(--space-3) var(--space-1); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: var(--weight-medium); font-size: var(--size-small); color: var(--text-3); } .at-menu > .at-menu-l:has(> .at-menu-lw) { display: flex; align-items: center; gap: var(--space-1); } .at-menu-l > .at-menu-lw { min-width: 0; overflow: hidden; text-overflow: ellipsis; } .at-menu-l > :not(.at-menu-lw) { flex: none; }   /* words with a press after them: the words cut first, the press whole */
@@ -1000,7 +1023,7 @@ button.at-avatar:hover { border-color: var(--accent); }
 .at-picker > svg:last-child { color: var(--text-3); transition: transform var(--normal) var(--ease); }
 .at-picker[aria-expanded="true"] > svg:last-child { transform: rotate(180deg); }
 .at-picker-menu { position: fixed; z-index: var(--z-menu); display: flex; flex-direction: column; width: min(var(--picker-width), var(--dialog-cap)); height: auto; max-width: var(--dialog-cap); max-height: min(var(--picker-height), var(--dialog-cap-height)); padding: var(--space-2); overflow: hidden; outline: none; border: 1px solid var(--line); border-radius: var(--radius); background: var(--panel); color: var(--text); font-family: var(--font); }
-.at-picker-menu:not(.inline) { box-shadow: var(--shadow); }   /* it floats; inline (the reference) it rests as a box in the flow */
+.at-picker-menu:not(.inline) { --raise: transparent; border-color: var(--float-line); background: var(--float); box-shadow: var(--shadow); }   /* it floats; inline (the reference) it rests as a box in the flow */
 .at-picker-menu.inline { position: relative; z-index: 0; max-width: 100%; }
 .at-picker-menu .at-num { font-family: var(--font); }   /* a menu (rule 8): its counts read too */
 .at-picker-menu:focus-visible { border-color: var(--accent); }   /* holding the keyboard, opened from it */
@@ -1032,6 +1055,7 @@ button.at-avatar:hover { border-color: var(--accent); }
 /* Madav Next's own pieces. */
 .at-picker-why > .at-fold-b { padding: var(--menu-row-padding); }
 .at-picker-foot { position: sticky; bottom: 0; margin-top: var(--space-1); border-top: 1px solid var(--line); background: var(--panel); }
+.at-picker-menu:not(.inline) .at-picker-foot { background: var(--float); }
 .at-picker-menu.at-filepicker { width: min(var(--dialog), var(--dialog-cap)); }
 :is(.at-filepicker, .at-suggest).found .at-menu-t { color: var(--text-2); }   /* the letters typed, bright */
 :is(.at-filepicker, .at-suggest) .at-menu-t b { font-weight: var(--weight-regular); color: var(--text); }
@@ -1059,7 +1083,7 @@ button.at-avatar:hover { border-color: var(--accent); }
    at the heading size and its buttons at the bottom right. It fades in once. In the page's flow (inline; dock, the card
    that waits) it rests as every box does; docked, no taller than --dock-cap, blank cards peeking behind it. */
 .at-pop { position: fixed; inset: 0; margin: auto; z-index: var(--z-dialog); width: min(var(--dialog), var(--dialog-cap)); max-width: var(--dialog-cap); max-height: var(--dialog-cap-height); overflow: auto; padding: var(--dialog-padding); border: 1px solid var(--line); border-radius: var(--radius); background: var(--panel); color: var(--text); display: flex; flex-direction: column; gap: var(--block-gap); }
-.at-pop:not(.inline, .dock) { box-shadow: var(--shadow); }
+.at-pop:not(.inline, .dock) { --raise: transparent; border-color: var(--float-line); background: var(--float); box-shadow: var(--shadow); }   /* a box in it rests at the card's ground */
 .at-pop:not([open]) { display: none; }
 .at-pop.inline { position: static; display: flex; inset: auto; }
 .at-pop.s { width: min(var(--dialog-small), var(--dialog-cap)); }
@@ -1101,7 +1125,7 @@ button.at-avatar:hover { border-color: var(--accent); }
 .at-toast-host { position: fixed; right: var(--space-4); bottom: var(--space-4); z-index: var(--z-toast); display: flex; flex-direction: column; gap: var(--space-2); max-width: var(--toast); pointer-events: none; }
 body:has(.at-top) .at-toast-host:not(.inline) { top: calc(var(--sidebar-gap) + var(--topbar) + var(--control) * 3); top: min(100%, anchor(--page-head bottom, calc(anchor(--page-pane bottom, calc(var(--sidebar-gap) + var(--topbar) + var(--control) * 3 - var(--list-row) * 6)) + var(--list-row) * 6))); right: var(--sidebar-gap); bottom: 0; align-self: start; margin-block: var(--sidebar-gap); }
 body:has(.at-btn.float) .at-toast-host:not(.inline) { bottom: calc(var(--page-padding) + var(--control) + var(--space-2)); }
-.at-toast { position: relative; display: flex; align-items: center; gap: var(--space-3); min-height: var(--list-row); pointer-events: auto; padding: var(--toast-padding); border: 1px solid var(--line); border-radius: var(--radius); background: var(--panel); color: var(--text); box-shadow: var(--shadow); font-size: var(--size-small); line-height: var(--line-height); transition: opacity var(--normal) var(--ease); }
+.at-toast { position: relative; display: flex; align-items: center; gap: var(--space-3); min-height: var(--list-row); pointer-events: auto; padding: var(--toast-padding); --raise: transparent; border: 1px solid var(--float-line); border-radius: var(--radius); background: var(--float); color: var(--text); box-shadow: var(--shadow); font-size: var(--size-small); line-height: var(--line-height); transition: opacity var(--normal) var(--ease); }
 .at-toast.bad { border-color: var(--bad); }
 .at-toast.ok { border-color: var(--ok); }
 .at-toast.gone { opacity: 0; }
@@ -1124,7 +1148,7 @@ body:has(.at-btn.float) .at-toast-host:not(.inline) { bottom: calc(var(--page-pa
 .at-help > .at-tip { position: absolute; top: calc(100% + var(--space-2)); left: 0; }
 .at-help.right > .at-tip { left: auto; right: 0; }
 .at-help > .at-tip:popover-open { position: fixed; margin: 0; overflow: visible; }
-.at-tip { z-index: var(--z-tip); width: max-content; max-width: var(--toast); padding: var(--tip-padding); border: 1px solid var(--line); border-radius: var(--radius); background: var(--panel); color: var(--text-2); box-shadow: var(--shadow); font-weight: var(--weight-regular); font-size: var(--size-small); line-height: var(--line-height); white-space: normal; text-align: left; }
+.at-tip { z-index: var(--z-tip); width: max-content; max-width: var(--toast); padding: var(--tip-padding); --raise: transparent; border: 1px solid var(--float-line); border-radius: var(--radius); background: var(--float); color: var(--text-2); box-shadow: var(--shadow); font-weight: var(--weight-regular); font-size: var(--size-small); line-height: var(--line-height); white-space: normal; text-align: left; }
 .at-tip > b { display: block; font-weight: var(--weight-semibold); color: var(--text); }
 .at-tip > dl { display: grid; grid-template-columns: max-content 1fr; gap: var(--space-1) var(--space-3); }
 .at-tip > dl > dt { color: var(--text); font-weight: var(--weight-medium); }
@@ -1198,15 +1222,18 @@ body:has(.at-btn.float) .at-toast-host:not(.inline) { bottom: calc(var(--page-pa
 
 
 /* ---- objects/working.css ---- */
-/* working.css - the only things that move on their own, and only while work runs: a box that breathes a tint, a mark
-   that breathes, a spinner that turns. The element leaves when the work ends, so an idle screen is still. */
+/* working.css - the only things that move on their own: while work runs, a box that breathes a tint, a mark that breathes,
+   a spinner that turns (each leaves when it ends, so an idle screen is still); a card with a notice, three pulses. */
 .at-working { position: relative; }
 .at-working::before { content: ""; position: absolute; inset: 0; border-radius: inherit; background: var(--tint); pointer-events: none; animation: at-breathe var(--breath) var(--ease) infinite; }
 .at-working-mark { animation: at-mark-breathe var(--breath) var(--ease) infinite; }
+.at-notice { position: relative; }
+.at-notice::after { content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; animation: at-notice var(--pulse) var(--ease) 3; }   /* a card with a notice: three times as the page opens, then its words alone */
 .at-spin { animation: at-spin var(--spin) linear infinite; color: var(--accent); }
 .at-live { display: inline-flex; align-items: center; gap: var(--space-2); font-size: var(--size-small); color: var(--text-2); }
 .at-live > .at-dot { color: var(--accent); }
 .at-caret { display: inline-block; width: 2px; height: 1em; margin-left: var(--space-half); vertical-align: -0.1em; background: currentColor; animation: at-caret calc(var(--normal) * 5) steps(1) infinite; }   /* Home's typing word */
+@keyframes at-notice { from { box-shadow: 0 0 0 0 var(--accent); } to { box-shadow: 0 0 0 calc(var(--unit) * 2.5) transparent; } }
 @keyframes at-caret { 50% { opacity: 0; } }
 @keyframes at-breathe { 0%, 100% { opacity: 0; } 50% { opacity: 1; } }
 @keyframes at-mark-breathe { 0%, 100% { opacity: var(--breath-low); } 50% { opacity: 1; } }
@@ -1299,6 +1326,8 @@ body:has(.at-btn.float) .at-toast-host:not(.inline) { bottom: calc(var(--page-pa
 .at-pane-tab.on { color: var(--text); background: var(--tint); }
 .at-pane-tail { margin-left: auto; flex: none; display: inline-flex; align-items: center; gap: var(--space-half); }
 .at-pane-body { flex: 1 1 auto; min-height: 0; overflow: auto; padding: var(--space-3); display: flex; flex-direction: column; gap: var(--space-2); }
+:where(.at-pop .at-pane-body)::-webkit-scrollbar-thumb { background: var(--scroll); background-clip: padding-box; }   /* in a dialog, read before a yes: its bar stands while there is more */
+@supports not selector(::-webkit-scrollbar) { .at-pop .at-pane-body { scrollbar-color: var(--scroll) transparent; } }
 .at-pane-body.fill { padding: 0; gap: 0; display: block; overflow: hidden; }
 .at-pane-bar { display: flex; align-items: center; gap: var(--control-gap); flex: none; min-width: 0; padding: var(--space-3) var(--space-3) var(--space-2); }
 .at-pane-bar > .at-tail { margin-left: auto; }
@@ -1309,7 +1338,8 @@ body:has(.at-btn.float) .at-toast-host:not(.inline) { bottom: calc(var(--page-pa
 .at-gutter:hover::after, .at-gutter.on::after { background: var(--accent); }
 .at-pane-pin { position: sticky; top: calc(-1 * var(--space-3)); z-index: 1; flex: none; margin: calc(-1 * var(--space-3)) calc(-1 * var(--space-3)) 0; padding: var(--space-2) var(--space-3); background-color: var(--panel); }   /* on its own ground, flush with the body's edge (a sticky line stops at the inset) */
 .at-pane.mini { flex: none; height: var(--pane-short); }
-.at-pane.floats { position: absolute; z-index: 1; width: var(--session-panel); box-shadow: var(--shadow); }
+.at-pane.floats { position: absolute; z-index: 1; width: var(--session-panel); --raise: transparent; border-color: var(--float-line); background-color: var(--float); box-shadow: var(--shadow); }
+.at-pane.floats .at-pane-pin { background-color: var(--float); }
 .at-pane.floats.top { top: var(--space-3); } .at-pane.floats.bottom { bottom: var(--space-3); } .at-pane.floats.left { left: var(--space-3); } .at-pane.floats.right { right: var(--space-3); }
 .at-pane-grip { position: absolute; width: var(--space-3); height: var(--space-3); cursor: nwse-resize; }   /* its inner corner: the page owns the drag */
 .at-pane-grip.top { top: 0; } .at-pane-grip.bottom { bottom: 0; } .at-pane-grip.left { left: 0; } .at-pane-grip.right { right: 0; } .at-pane-grip.top.right, .at-pane-grip.bottom.left { cursor: nesw-resize; }
@@ -1376,6 +1406,8 @@ body:has(.at-btn.float) .at-toast-host:not(.inline) { bottom: calc(var(--page-pa
 .at-editor div.cm-editor { flex: 1 1 auto; min-width: 0; height: 100%; display: flex; flex-direction: column; }
 .at-editor div.cm-editor.cm-focused { outline: none; }
 .at-editor div.cm-scroller { display: flex; align-items: flex-start; flex: 1 1 auto; overflow: auto; font-family: var(--font-code); line-height: var(--line-height); }
+:where(.at-pop .at-pane-body div.cm-scroller)::-webkit-scrollbar-thumb { background: var(--scroll); background-clip: padding-box; }   /* a file in a dialog's pane: its bar stands, as the pane's */
+@supports not selector(::-webkit-scrollbar) { .at-pop .at-pane-body div.cm-scroller { scrollbar-color: var(--scroll) transparent; } }
 .at-editor div.cm-content { flex: 1 0 auto; padding: var(--space-2) 0; white-space: pre; caret-color: var(--accent); }
 .at-editor div.cm-line { padding: 0 var(--space-3); }
 .at-editor.read div.cm-content { color: var(--text-2); }
@@ -1406,6 +1438,7 @@ body:has(.at-btn.float) .at-toast-host:not(.inline) { bottom: calc(var(--page-pa
 .at-editor span.at-editor-problem { text-decoration: underline wavy var(--bad); } .at-editor span.at-editor-problem.warn { text-decoration-color: var(--warn); }
 .at-editor .kw { color: var(--code-kw); } .at-editor .str { color: var(--code-str); } .at-editor .num { color: var(--code-num); } .at-editor .fn { color: var(--code-fn); } .at-editor .com { color: var(--text-3); }
 .at-editor div.cm-panels { background: var(--panel); color: var(--text); }
+.at-pane.floats .at-editor div:is(.cm-gutters, .cm-panels) { background: var(--float); }
 .at-editor div.cm-panels-top { border-bottom: 1px solid var(--line); }
 .at-editor-find { display: flex; flex-direction: column; gap: var(--space-2); padding: var(--space-2); font-family: var(--font); font-size: var(--size-text); line-height: var(--line-tight); }
 .at-editor-find > .at-row > .at-input { flex: 1 1 var(--card-min); min-width: 0; }
@@ -1444,7 +1477,7 @@ button.at-diffview-line:is(:hover, :active) { background: var(--accent-tint); }
 .at-note > .at-row { justify-content: flex-end; }
 .at-note-pop { z-index: var(--z-menu); width: var(--menu-max); max-width: var(--dialog-cap); padding: 0; border: 0; background: none; overflow: visible; }
 .at-note-pop:popover-open { position: fixed; margin: 0; }
-.at-note-pop > .at-note { box-shadow: var(--shadow); }
+.at-note-pop > .at-note { --raise: transparent; background: var(--float); box-shadow: var(--shadow); } .at-note-pop > .at-note:not(:focus-within) { border-color: var(--float-line); }
 
 
 /* ---- objects/drawer.css ---- */
@@ -1565,6 +1598,7 @@ button.at-diffview-line:is(:hover, :active) { background: var(--accent-tint); }
 .at-code.cmd { padding: var(--space-2) var(--space-3); border-radius: var(--radius-small); background: var(--tint); }   /* a command, on its strip wherever it shows */
 
 .at-code { margin: 0; max-height: var(--code-max); overflow: auto; font-family: var(--font-code); font-size: var(--size-small); line-height: var(--line-height); color: var(--text); white-space: pre-wrap; }
+.at-pane-body > .at-code:only-child { flex: none; max-height: none; overflow: visible; }   /* alone in a pane it fills it; the pane is the one that scrolls */
 .at-code > .at-code-prompt { color: var(--accent); }
 .at-code-inline { font-family: var(--font-code); font-size: inherit; color: var(--text); }
 .at-code.out { color: var(--text-2); }
@@ -1607,7 +1641,7 @@ button.at-diffview-line:is(:hover, :active) { background: var(--accent-tint); }
 .at-colour { display: flex; flex-direction: column; gap: var(--space-2); width: var(--menu-min); padding: var(--menu-padding); border: 1px solid var(--line); border-radius: var(--radius); background: var(--panel); color: var(--text); }
 .at-colour-pop { z-index: var(--z-menu); padding: 0; border: 0; background: none; overflow: visible; }
 .at-colour-pop:popover-open { position: fixed; margin: 0; }
-.at-colour-pop > .at-colour { box-shadow: var(--shadow); }
+.at-colour-pop > .at-colour { --raise: transparent; border-color: var(--float-line); background: var(--float); box-shadow: var(--shadow); }
 .at-colour-sv, .at-colour-bar { position: relative; border-radius: var(--radius-small); touch-action: none; cursor: pointer; }
 .at-colour-sv { aspect-ratio: 4 / 3; }
 .at-colour-bar { height: var(--space-3); }
