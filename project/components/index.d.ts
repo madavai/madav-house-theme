@@ -368,9 +368,10 @@ export declare const TileName: ({ className, ...r }: ComponentProps<"span">) => 
 export declare function TileSub({ className, title, children, onMouseEnter, ...r }: ComponentProps<'span'>): import("react").JSX.Element;
 export declare const TileChips: ({ className, ...r }: ComponentProps<"div">) => import("react").JSX.Element;
 export declare const TileFoot: ({ className, ...r }: ComponentProps<"div">) => import("react").JSX.Element;
-/** The grid of cards; `list`: the same cards one to a row in one box - what a tile holds, on one line; `row`: a few cards
- *  in one row across the full width, two to a row in a small window (a page's figures). */
-export declare const Deck: ({ list, row, className, ...r }: ComponentProps<"div"> & {
+/** The grid of cards; `list`: the same cards one to a row in one box - what a tile holds, on one line, or, where that no
+ *  longer fits, its chips and its foot under its words; `row`: a few cards in one row across the full width, two to a row
+ *  in a small window (a page's figures). */
+export declare const Deck: ({ list, row, className, ref, children, ...r }: ComponentProps<"div"> & {
     list?: boolean;
     row?: boolean;
 }) => import("react").JSX.Element;
@@ -590,8 +591,8 @@ export interface TableProps extends ComponentProps<'table'> {
 }
 export declare function Table({ fill, wrapClassName, className, ...rest }: TableProps): import("react").JSX.Element;
 /** A head: `sortable` sorts its column when pressed (from the keyboard too, Enter or Space); `sort` is the column the
- *  table is sorted by, `up` (A to Z, smallest first) or `down`: its name in the bright ink and its arrow after it in the
- *  faint, the order said to a screen reader (the owner, 16 Nov 2026: "Accept all ★", ADR 0179). */
+ *  table is sorted by, `up` (A to Z, smallest first) or `down`: its name and its arrow after it in the accent, the
+ *  accent line under them, the order said to a screen reader (the owner, 16 Nov 2026: "Accept all ★", ADR 0179). */
 export declare function Th({ className, sortable, sort, children, onClick, onKeyDown, ...r }: ComponentProps<'th'> & {
     sortable?: boolean;
     sort?: 'up' | 'down';
@@ -1352,12 +1353,15 @@ export interface StatProps {
         good?: boolean;
     };
     trend?: ReadonlyArray<number | null>;
+    notice?: ReactNode;
     failed?: ReactNode;
     onClick?: () => void;
     title?: string;
     className?: string;
 }
-export declare function Stat({ name, figure, unit, change, trend, failed, onClick, title, className }: StatProps): import("react").JSX.Element;
+/** Whether a figure counts up: a plain number, its name and unit (`words`) saying nothing of money. */
+export declare const countsUp: (figure: string, words: string) => boolean;
+export declare function Stat({ name, figure, unit, change, trend, notice, failed, onClick, title, className }: StatProps): import("react").JSX.Element;
 
 // ---- chart ----
 export interface ChartSeries {
@@ -1377,12 +1381,21 @@ export interface ChartProps {
     spark?: boolean;
     className?: string;
 }
-/** A round top for the axis and four steps to it (1, 2, 2.5 or 5 times a power of ten). */
-export declare function niceTop(max: number): {
+/** A round top for the axis and the steps to it, four unless said (each 1, 2, 2.5 or 5 times a power of ten). */
+export declare function niceTop(max: number, steps?: number): {
+    top: number;
+    step: number;
+};
+/** The axis of bars that say their figures: room for the highest one's over it, four steps or five, whichever stands
+ *  closer - so a bar on a round number is never left at half the height. */
+export declare function roomyTop(max: number): {
     top: number;
     step: number;
 };
 export declare function Chart({ kind, labels, series, label, of, format, reading, failed, empty, spark, className }: ChartProps): import("react").JSX.Element;
+/** A run of points as one smooth curve that passes through each and never past them: between two figures it stays between
+ *  them (a monotone cubic - Fritsch and Carlson, 1980), so no hill or dip stands that the figures do not hold. */
+export declare function curve(p: ReadonlyArray<readonly [number, number]>): string;
 
 // ---- daterange ----
 export type DatePreset = 'today' | '7d' | '30d' | '90d' | 'month' | 'last-month' | 'year';

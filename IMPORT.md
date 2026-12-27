@@ -23,7 +23,7 @@ and wants it added to their account exactly as it is. This is a file-for-file im
    - in `assetGroups.Logos.files`, replace the `blob` of `m.png` and of `wordmark.png` with the new ids (the ids in
      the file belong to another account and do not exist here);
    - set `title` to the artifact's title, `createdOnFiles.at` to now, and `lastChange` to
-     `{"by": <the person>, "at": <now>, "via": <the surface you run in>, "note": "Imported from the theme's zip file (theme as of 2026-12-23)."}`;
+     `{"by": <the person>, "at": <now>, "via": <the surface you run in>, "note": "Imported from the theme's zip file (theme as of 2026-12-27)."}`;
    - keep every other key.
 5. Publish every other file under `project/` to the new artifact at the same path, byte for byte: the text files, the
    five `.woff2` fonts and the three licence texts under `fonts/`, and the four files under `brand/`. The two logo
