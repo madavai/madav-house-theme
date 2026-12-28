@@ -544,7 +544,34 @@ details[open] > .at-input.at-select { border-color: var(--accent); }
 .at-dot.empty { background: transparent; border: 1px solid var(--line-strong); }
 .at-dots { display: inline-flex; align-items: center; gap: var(--space-1); }
 .at-swatch { display: inline-block; flex: none; width: var(--icon-box); height: var(--icon-box); border: 1px solid var(--line); border-radius: var(--radius-small); vertical-align: middle; overflow: hidden; padding: 0; }
-.at-swatch > i { display: block; width: 100%; height: 100%; }
+.at-swatch > i { display: block; width: 100%; height: 100%; } .at-swatch > i.any { background: var(--hues); }
+.at-swatches, .at-swatches > div { display: flex; flex-wrap: wrap; gap: var(--space-2); }
+.at-swatches .at-swatch { width: max(var(--icon-box), var(--list-row)); height: max(var(--icon-box), var(--list-row)); }   /* a finger's reach on the phone */
+.at-swatch.on { padding: 2px; border: 2px solid var(--accent); }   /* the chosen one framed, its ground between */
+
+
+/* ---- objects/picks.css ---- */
+/* picks.css - a glyph over a word: a choice in a form (tiles, each on the box), the things to add at an editor's foot (bar,
+   one box, no edge round each), hundreds to pick from (grid, bare). Chosen, all three wear a card's chosen look. */
+.at-picks { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(max(var(--control) * 1.875, var(--size-small) * 4.8), 100%), 1fr)); gap: var(--space-2); min-width: 0; }   /* a tile's room grows with its words */
+.at-picks.grid { grid-template-columns: repeat(auto-fill, minmax(min(max(var(--fact-key), var(--size-small) * 7.5), 100%), 1fr)); gap: var(--space-1); }
+.at-pick { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: var(--space-1); min-width: 0; min-height: calc(var(--control) * 1.75); padding: var(--space-2) var(--space-1); text-align: center; font-weight: var(--weight-medium); font-size: var(--size-small); line-height: var(--line-tight); color: var(--text-2); }
+.at-pick:not(.at-press) { border: 1px solid transparent; border-radius: var(--radius); transition: background var(--fast) var(--ease), color var(--fast) var(--ease); }
+.at-pick:not(.at-press):is(:hover, :active):not(:disabled) { background: var(--accent-tint); color: var(--text); }
+.at-pick > svg { width: var(--icon); height: var(--icon); }
+.at-pick > .at-pick-t { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.at-picks.tiles > .at-pick > .at-pick-t { white-space: var(--choice-wrap); }   /* on the phone on to a second line */
+.at-pick.on { border-color: var(--accent); background-image: linear-gradient(var(--accent-tint), var(--accent-tint)); color: var(--text); }
+.at-pick.on > svg { color: var(--accent); }
+.at-pick:not(.at-press):disabled { opacity: var(--faded); }
+.at-picks.grid > .at-pick { min-height: calc(var(--control) * 2.25); content-visibility: auto; contain-intrinsic-size: auto calc(var(--control) * 2.25); }   /* hundreds: only those in sight are drawn */
+.at-picks.grid > .at-pick > svg { width: var(--icon-large); height: var(--icon-large); }
+.at-picks-bar { display: flex; align-items: center; gap: var(--space-2); min-width: 0; padding: var(--space-1); }
+.at-picks.bar { position: relative; flex: 1 1 0; display: flex; align-items: center; gap: var(--space-1); overflow: hidden; }
+.at-picks.bar > .at-pick { flex: none; max-width: 100%; min-width: max(var(--control), var(--icon-box) * 2); padding-inline: var(--space-2); }
+.at-picks.bar > .over { position: absolute; visibility: hidden; pointer-events: none; }   /* behind More: only measured */
+.at-picks.bar > .at-pick:focus-visible, .at-picks-more > summary:focus-visible { outline-offset: -2px; }
+.at-picks-tail { flex: none; display: flex; align-items: center; padding-left: var(--space-2); border-left: 1px solid var(--line); }
 
 
 /* ---- objects/icon.css ---- */
@@ -572,7 +599,7 @@ details[open] > .at-input.at-select { border-color: var(--accent); }
 
 .at-ic { display: inline-block; flex: none; width: var(--icon); height: var(--icon); vertical-align: middle; }
 .at-ic-box { display: inline-flex; flex: none; vertical-align: middle; }   /* a named glyph's box: never narrower than its glyph */
-.at-ic.lg { width: var(--icon-large); height: var(--icon-large); }
+.at-ic.lg { width: var(--icon-large); height: var(--icon-large); } .at-ic.show { width: var(--ring); height: var(--ring); }
 .at-ic.muted { color: var(--text-3); }
 .at-ic.accent { color: var(--accent); }
 .at-ic.ok { color: var(--ok); }
@@ -724,6 +751,7 @@ button.at-avatar:hover { border-color: var(--accent); }
 .at-card.fold > summary { cursor: pointer; }
 .at-card-fold { flex: none; width: var(--icon); height: var(--icon); margin-left: auto; color: var(--text-3); transition: transform var(--normal) var(--ease); }
 .at-card.fold[open] > summary > .at-card-fold { transform: rotate(90deg); }
+.at-card-says { flex: 1 1 0; min-width: 0; text-align: right; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } :is(.at-card-says, .at-card-tail) + .at-card-fold { margin-left: 0; }   /* what a shut one holds, beside the › */
 .at-card-b { display: flex; flex-direction: column; gap: var(--space-2); min-width: 0; padding-top: var(--space-3); }
 
 .at-strip { display: flex; align-items: center; gap: var(--control-gap); flex-wrap: nowrap; min-width: 0; padding: var(--space-2) var(--space-3); }
@@ -1740,6 +1768,9 @@ button.at-diffview-line:is(:hover, :active) { background: var(--accent-tint); }
 .fnd-wide { height: var(--pane-tall); min-width: 0; }   /* a page of its own height, scrolling inside, as wide as the reference */
 .fnd-gallery { display: flex; flex-wrap: wrap; gap: var(--space-5); }   /* the grid to pick from, the pick beside it, under it with no room */
 .fnd-gallery > .fnd-picks { flex: 3 1 calc(var(--card-min) * 2); } .fnd-gallery > .fnd-pick { flex: 1 1 var(--card-min); max-width: calc(var(--card-min) * 1.5); }
+.fnd-icons { flex-wrap: wrap-reverse; } .fnd-icons > .fnd-pick { max-width: none; }   /* with no room beside it, the chosen icon stands over the search */
+.fnd-grid { height: calc(var(--pane-tall) * 0.8); overflow-y: auto; padding: var(--space-1); }
+.fnd-props { display: flex; flex-direction: column; gap: var(--space-2); width: 100%; max-width: var(--session-panel); }
 
 /* ---- one example in a card (the design system only) ---- */
 .fnd-one { min-width: 0; }
