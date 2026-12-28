@@ -2,7 +2,7 @@
 
 A dashboard and its records: a table in pages, a record opened at the side, figures, charts, and the dates they cover.
 
-**Objects.** `Pager` (`total`, `more`, `busy`), `Drawer` (`sub`, `menu`, `tabs`), `Stat` (`change`, `trend`, `failed`), `Chart` (`kind`: `line`, `area`, `bars`, `stacked`; `spark`, `reading`, `failed`, `empty`), `DateRange`. Each is a key of `window.Madav`; its props are in `components/index.d.ts`.
+**Objects.** `Pager` (`total`, `more`, `busy`), `Drawer` (`sub`, `menu`, `tabs`), `Stat` (`change`, `trend`, `failed`), `Chart` (`kind`: `line`, `area`, `bars`, `stacked`, `ranked`; `spark`, `reading`, `failed`, `empty`), `DateRange`. Each is a key of `window.Madav`; its props are in `components/index.d.ts`.
 
 **Use.** Figures stand in one `Deck row`, each a `Stat` that opens its page when pressed. A change takes the ok or the bad colour only where the page says which way is good. A `Chart` carries its own table folded under it. A long table ends in a `Pager`; a row pressed opens its record in a `Drawer`, and the row stays chosen.
 

@@ -644,9 +644,9 @@ button.at-avatar:hover { border-color: var(--accent); }
 .at-tile-name { font-family: var(--font-title); max-width: 100%; font-weight: var(--weight-medium); font-size: var(--size-text); line-height: var(--line-tight); color: var(--text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .at-avatars + .at-tile-name { white-space: normal; }
 .at-tile-sub { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; max-width: 100%; font-size: var(--size-small); line-height: var(--line-height); color: var(--text-2); }
+.at-tile-show { display: grid; place-items: center; aspect-ratio: 16 / 9; overflow: hidden; border: 1px solid var(--line); border-radius: var(--radius-small); color: var(--text-3); } .at-tile-show.figures { place-items: center stretch; padding: var(--space-3); }   /* a document's first page or first figures: one shape in every card */ .at-tile-show > img { width: 100%; height: 100%; object-fit: cover; object-position: top; } .at-deck.list .at-tile-show { display: none; }
 .at-tile-chips { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-1); }
-.at-tile-foot { margin-top: auto; display: flex; flex-wrap: wrap; align-items: center; gap: var(--control-gap); box-sizing: content-box; min-width: 0; min-height: var(--control); padding-top: var(--space-2); }
-.at-tile-foot > .at-tail { margin-left: auto; }
+.at-tile-foot { margin-top: auto; display: flex; flex-wrap: wrap; align-items: center; gap: var(--control-gap); box-sizing: content-box; min-width: 0; min-height: var(--control); padding-top: var(--space-2); } .at-tile-foot > .at-tail { margin-left: auto; }
 
 .at-deck { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(var(--card-min), 100%), 1fr)); grid-auto-rows: 1fr; gap: var(--grid-gap); }
 .at-band { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(var(--choice-min), 100%), 1fr)); gap: var(--space-2); }
@@ -698,6 +698,7 @@ button.at-avatar:hover { border-color: var(--accent); }
 .app-page > .at-page-col > * { flex-shrink: 0; }
 .app-page > .at-page-col:has(> .at-btn.float) { min-height: 100%; }
 .at-page-top { display: flex; flex-direction: column; gap: var(--space-5); min-width: 0; anchor-name: --page-head; }   /* messages stand below (toast.css) */
+.app-page.full > .at-page-col { max-width: none; }   /* a dashboard, a table: the window's width */
 .app-page.embed { height: auto; overflow: visible; }
 .app-page.embed > .at-page-col { max-width: none; padding: 0; }
 
@@ -828,10 +829,19 @@ button.at-avatar:hover { border-color: var(--accent); }
 .at-chart-x > span.first { justify-content: flex-start; }
 .at-chart-x > span.last { justify-content: flex-end; }
 .at-chart-key { display: flex; flex-wrap: wrap; gap: var(--space-1) var(--space-4); font-size: var(--size-small); color: var(--text-2); }
-.at-chart-key > span, .at-chart-tip > span { display: inline-flex; align-items: center; gap: var(--space-1); }
+.at-chart-key > *, .at-chart-tip > span { display: inline-flex; align-items: center; gap: var(--space-1); }
 .at-chart-tip { display: flex; flex-direction: column; gap: var(--space-half); }
 .at-chart-tip:popover-open { position: fixed; margin: 0; overflow: visible; }
 .at-chart.spark { display: block; width: 100%; height: var(--control); }
+/* a line over the bars; a name pressed in the key puts its series away; ranked: a name, a lying bar and a figure a line -
+   the bar the standing one's own, turned on its side, so it is shaded and rounded as they are */
+.at-chart-draw > svg.over { position: absolute; inset: 0; pointer-events: none; }
+.at-chart-key > .at-chart-put { min-height: var(--list-row); padding: 0 var(--space-2); margin-left: calc(-1 * var(--space-2)); border-radius: var(--radius-small); } .at-chart-key > .off { color: var(--text-3); text-decoration: line-through; }
+.at-chart-key > button:is(:hover, :active) { background: var(--accent-tint); color: var(--text); }
+.at-chart-ranks { display: grid; grid-template-columns: fit-content(40%) minmax(0, 1fr) max-content; gap: var(--space-3); font-size: var(--size-small); line-height: var(--line-tight); color: var(--text); }
+.at-chart-ranks > li { grid-column: 1 / -1; display: grid; grid-template-columns: subgrid; align-items: center; } .at-chart-ranks > li > :last-child { text-align: right; }
+.at-chart-name { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--text-2); }
+.at-chart-lie { container-type: size; position: relative; height: var(--space-2); overflow: clip; } .at-chart-lie > i { inset: 0 auto auto; width: 100cqh; height: 100cqw; transform-origin: 0 0; rotate: 90deg; }
 
 
 /* ---- objects/stat.css ---- */
@@ -1063,6 +1073,11 @@ button.at-avatar:hover { border-color: var(--accent); }
 .at-btn.at-picker > span:first-child > :is(svg, .at-dot) { display: inline-block; margin-right: var(--control-gap); vertical-align: middle; } .at-picker-menu .at-menu-i > small { flex-shrink: 0; max-width: var(--choice-min); }
 
 
+/* ---- objects/filters.css ---- */
+/* filters.css - a dashboard's or a table's filters in words, in a row under the page's head (Filters). */
+.at-filters { display: flex; flex-wrap: wrap; align-items: center; gap: var(--control-gap); } .at-filters .at-dial-w { color: var(--text); }
+
+
 /* ---- objects/split.css ---- */
 /* split.css - a press and its menu as one piece in the dial look (the mic and its ▾): one tint, one focus ring;
    each half keeps its own press. primary: the main button and its ▾ as one accent piece, a hairline between. */
@@ -1085,9 +1100,12 @@ button.at-avatar:hover { border-color: var(--accent); }
 .at-pop { position: fixed; inset: 0; margin: auto; z-index: var(--z-dialog); width: min(var(--dialog), var(--dialog-cap)); max-width: var(--dialog-cap); max-height: var(--dialog-cap-height); overflow: auto; padding: var(--dialog-padding); border: 1px solid var(--line); border-radius: var(--radius); background: var(--panel); color: var(--text); display: flex; flex-direction: column; gap: var(--block-gap); }
 .at-pop:not(.inline, .dock) { --raise: transparent; border-color: var(--float-line); background: var(--float); box-shadow: var(--shadow); }   /* a box in it rests at the card's ground */
 .at-pop:not([open]) { display: none; }
-.at-pop.inline { position: static; display: flex; inset: auto; }
+.at-pop.inline { position: static; display: flex; inset: auto; max-width: 100%; }
 .at-pop.s { width: min(var(--dialog-small), var(--dialog-cap)); }
 .at-pop.l { width: min(var(--dialog-large), var(--dialog-cap)); resize: both; }
+.at-pop.grows { overflow: hidden; } .at-pop.grows > .at-pop-body { flex-shrink: 1; margin: calc(-1 * var(--space-1)); padding: var(--space-1); }   /* its body alone scrolls, with room for a card's glow */
+.at-pop.l.full:not(.inline) { width: 100%; max-width: 100%; height: 100%; max-height: 100%; border: 0; border-radius: 0; resize: none; }   /* fills the window */
+.at-pop-win { display: inline-flex; gap: var(--control-gap); }
 .at-pop::backdrop { background: var(--scrim); }
 .at-pop[open] { animation: at-fade var(--normal) var(--ease) both; }
 @keyframes at-fade { from { opacity: 0; } to { opacity: 1; } }
@@ -1116,6 +1134,12 @@ button.at-avatar:hover { border-color: var(--accent); }
 .at-pop.drawer:not(.inline) { inset: 0 0 0 auto; margin: 0; width: min(var(--drawer), var(--dialog-cap)); height: 100%; max-height: 100%; border-right: 0; border-radius: var(--radius); border-start-end-radius: 0; border-end-end-radius: 0; overflow: hidden; }
 .at-pop.drawer.inline { height: var(--pane-tall); overflow: hidden; }
 .at-pop.drawer > .at-ptabs { flex: none; } .at-pop.drawer > .at-drawer-body { flex-shrink: 1; }
+/* a phone page's menu: a sheet at the screen's foot on the scrim, its grabber and its name staying at its top; it fades in, and follows the finger down */
+.at-menu.at-sheet { inset: auto 0 0; width: 100%; max-width: none; padding-bottom: max(var(--space-3), env(safe-area-inset-bottom)); border-width: 1px 0 0; border-end-start-radius: 0; border-end-end-radius: 0; overscroll-behavior: contain; animation: at-fade var(--normal) var(--ease) both; }
+.at-menu.at-sheet.inline { display: block; }
+.at-sheet::backdrop { background: var(--scrim); }
+.at-sheet-head { position: sticky; top: 0; z-index: 1; display: grid; justify-items: center; gap: var(--space-2); padding: var(--space-2); background: var(--float); touch-action: none; cursor: grab; } .at-sheet-head > i { width: var(--space-6); height: var(--bar); border-radius: calc(var(--bar) / 2); background: var(--line-strong); }
+.at-sheet-head > b { justify-self: start; font-family: var(--font-title); font-weight: var(--weight-semibold); font-size: var(--size-heading); line-height: var(--line-tight); }
 
 
 /* ---- objects/toast.css ---- */
@@ -1713,7 +1737,11 @@ button.at-diffview-line:is(:hover, :active) { background: var(--accent-tint); }
 .fnd-corner { position: relative; height: calc(var(--pane-short) + var(--space-6)); }   /* a corner for a floating pane; a row of panes, one carried */
 .fnd-narrow { width: var(--pane-min); }   /* a pane too narrow for its tabs */
 .fnd-complete { display: flex; align-items: flex-start; gap: var(--space-1); min-height: calc(var(--menu-cap) + var(--list-row) * 5); }   /* the room the suggestions and their tip float in, under their file (side by side in the document's flow) */
+.fnd-wide { height: var(--pane-tall); min-width: 0; }   /* a page of its own height, scrolling inside, as wide as the reference */
+.fnd-gallery { display: flex; flex-wrap: wrap; gap: var(--space-5); }   /* the grid to pick from, the pick beside it, under it with no room */
+.fnd-gallery > .fnd-picks { flex: 3 1 calc(var(--card-min) * 2); } .fnd-gallery > .fnd-pick { flex: 1 1 var(--card-min); max-width: calc(var(--card-min) * 1.5); }
 
 /* ---- one example in a card (the design system only) ---- */
 .fnd-one { min-width: 0; }
 .fnd-one > .fnd-face { padding: var(--space-4); }
+.fnd-one > .fnd-wide { height: auto; }
