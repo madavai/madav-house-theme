@@ -50,6 +50,54 @@ export declare const Split: ({ primary, className, ...r }: ComponentProps<"span"
 }) => import("react").JSX.Element;
 export declare function Send({ className, type, ...rest }: ComponentProps<'button'>): import("react").JSX.Element;
 
+// ---- picks ----
+export interface PickItem<T extends string = string> {
+    id: T;
+    label: string;
+    of: Glyph;
+    disabled?: boolean;
+}
+export interface PicksProps<T extends string> {
+    label: string;
+    items: ReadonlyArray<PickItem<T>>;
+    value?: T;
+    onPick: (id: T) => void;
+    look?: 'tiles' | 'bar' | 'grid';
+    onSure?: (id: T) => void;
+    tail?: ReactNode;
+}
+/** Where a key moves among `n` picks standing `line` to a row, from pick `at`, stepping over those switched off (`off`):
+ *  a row of them (`line` 0) goes round at its ends, as a menu does; a grid stops at its edges, up and down keeping the
+ *  column. The same pick when there is nowhere to go, -1 for any other key. Pure. */
+export declare function nextPick(key: string, at: number, n: number, line: number, off: (i: number) => boolean): number;
+/** One Tab stop, then the arrows (nextPick), Home and End. In `tiles` the arrows choose as they go, as radio buttons do; in
+ *  `bar` and `grid` they only walk, and Enter or Space picks. `onSure`: a double press, or Enter on the chosen one (the icon
+ *  picker's Use this icon). `bar`: what does not fit goes behind More, the last stop of its walk, as a page's tabs do - one
+ *  switched off is left out there (rule 8); `tail` stands at its end (the zoom). A word too long is cut, whole under the
+ *  pointer; on the phone a tile's goes on to a second line. */
+export declare function Picks<T extends string>({ label, items, value, onPick, look, onSure, tail }: PicksProps<T>): import("react").JSX.Element;
+
+// ---- swatches ----
+export interface SwatchesProps {
+    label: string;
+    colours: ReadonlyArray<{
+        name: string;
+        value: string;
+    }>;
+    value: string;
+    onChange: (hex: string) => void;
+}
+/** One Tab stop for the row, the arrows choosing as they go, round at its ends, as radio buttons do; each colour says its
+ *  name under the pointer and to a screen reader, never its code. The last square, a stop of its own, opens the picker; it is
+ *  the chosen one, and says the colour's code, while the colour is none of the row's. */
+export declare function Swatches({ label, colours, value, onChange }: SwatchesProps): import("react").JSX.Element;
+
+// ---- glyphs ----
+/** "ShoppingCart" as a person reads it, "Shopping cart"; "Clock3" "Clock 3"; "AArrowDown" "A arrow down". Pure. */
+export declare const glyphName: (id: string) => string;
+/** All of them, by name, read once; a reading that failed is tried again the next time it is asked. */
+export declare const everyGlyph: () => Promise<PickItem[]>;
+
 // ---- chip ----
 export type Tone = 'ok' | 'warn' | 'danger' | 'accent' | 'free';
 export interface ChipProps extends ComponentProps<'span'> {
@@ -161,17 +209,22 @@ export declare function Dot({ tone, live, ring, empty, rank, blank, className, .
 export type Glyph = ComponentType<{
     className?: string;
     'aria-hidden'?: boolean;
+    strokeWidth?: number;
+    color?: string;
 }>;
 export interface IcProps {
     of: Glyph;
-    size?: 'md' | 'lg';
+    size?: 'md' | 'lg' | 'show';
+    weight?: number;
+    ink?: string;
     tone?: 'muted' | 'accent' | 'ok' | 'warn' | 'bad' | 'merged';
     label?: string;
     className?: string;
 }
 /** A glyph at the one icon size (`lg` a large one: the team room's people glyph). `label`: a glyph that means something on its own (an archived session's
- *  box) says it under the pointer and to a screen reader - a label, never a press. */
-export declare function Ic({ of: Glyph, size, tone, label, className }: IcProps): import("react").JSX.Element;
+ *  box) says it under the pointer and to a screen reader - a label, never a press. `show`: a glyph being
+ *  chosen, large in its preview, with the line's `weight` and the `ink` it will be drawn in (the icon picker's alone). */
+export declare function Ic({ of: Glyph, size, weight, ink, tone, label, className }: IcProps): import("react").JSX.Element;
 /** Madav's mark, the M: `sm` in the hidden sidebar's round press. */
 export declare function Mark({ size, className }: {
     size?: 'sm' | 'lg';
@@ -212,8 +265,10 @@ export declare function Logo({ id, name, mark: given, sm, href, className }: Log
 /** A colour as a small square: a House token (`token`, the reference) or any colour a theme holds (`value`), its
  *  see-through part over the check. With `onChange` it is a press, named by `title`: it opens the colour picker
  *  floating against it, shows the colour live while it is open, and gives the new colour, as hex, once it closes.
- *  Its colour is written on the square itself, so it shows from the first paint - in the House theme document too. */
-export declare function Swatch({ token, value, title, onChange, className }: {
+ *  Its colour is written on the square itself, so it shows from the first paint - in the House theme document too.
+ *  `any`: the last of a row (`Swatches`), every hue on it instead of one colour. */
+export declare function Swatch({ token, value, title, onChange, any, className }: {
+    any?: boolean;
     token?: string;
     value?: string;
     title?: string;
@@ -427,8 +482,8 @@ export interface FilterWord {
     on?: boolean;
     menu: ReactNode;
 }
-/** A dashboard's or a table's filters said in words, in a row under the page's head (the owner, 28 Dec 2026: "Build it as
- *  pictured"): each a press with its quiet name and what is chosen ("Year All"), opening its menu ("All" its first row, the
+/** A dashboard's or a table's filters said in words, in a row under the page's head (the owner, 28 Dec 2026, his yes to
+ *  the Builder's "Build it as pictured"): each a press with its quiet name and what is chosen ("Year All"), opening its menu ("All" its first row, the
  *  ✓ on the chosen), on the accent edge while it narrows (`on`); at the end a + whose menu holds the filters not shown
  *  (`add`). With no room the row wraps. A page has these or the Filter glyph of `Views`, never both; a page of cards and a
  *  phone page keep the glyph. */
@@ -490,13 +545,15 @@ export interface CardProps extends Omit<ComponentProps<'div'>, 'title'> {
     fold?: boolean;
     n?: ReactNode;
     shut?: boolean;
+    says?: string;
 }
 /** A card: its title with a quiet sub beside it and whatever acts on it at the right, then its content. `empty` is the
  *  empty card - one centred line saying what will fill it, and the button that does. `lead`: what stands before the title
  *  (a glyph, a number in the accent); `big`: its title at a section heading's size (a row of the walk); `n` a quiet count
  *  after the title. On a meaning's tint: `ok`, `bad` (its edge too), `accent` (what the thing promises). `fold`: it folds
- *  by its head, open unless `shut`, the › at its end turning. */
-export declare function Card({ title, sub, tail, bad, ok, accent, working, empty, lead, big, fold, n, shut, className, children, ...rest }: CardProps): import("react").JSX.Element;
+ *  by its head, open unless `shut`, the › at its end turning; `says`: what it holds, in a few quiet words before the ›
+ *  ("Bars"), so a shut one still tells - cut before its title is, whole under the pointer. */
+export declare function Card({ title, sub, tail, bad, ok, accent, working, empty, lead, big, fold, n, shut, says, className, children, ...rest }: CardProps): import("react").JSX.Element;
 /** A boxed one-line row: a mark, the sentence (cut short with "…", whole on hover), the controls at the right. */
 export declare function Strip({ mark, tail, className, children, ...rest }: ComponentProps<'div'> & {
     mark?: ReactNode;
@@ -2050,6 +2107,25 @@ export interface TopBarProps extends ComponentProps<'header'> {
  *  tabs (children), and at the right the page's controls. */
 export declare function TopBar({ back, end, className, children, ...rest }: TopBarProps): import("react").JSX.Element;
 
+// ---- whole ----
+/** Measured as the words show, as their box changes, and again as the pointer comes to them (a font that arrived late
+ *  widens the words in a box that keeps its size). A `title` the page gives stands instead. `late`: measured as the pointer
+ *  comes and not before - one of hundreds (`Picks` `grid`), which measured one by one as they show would hold the page still. */
+export declare function Whole({ title, late, onMouseEnter, children, ...r }: ComponentProps<'span'> & {
+    late?: boolean;
+}): import("react").JSX.Element;
+/** A place on disk in two parts, for a cut in the middle as Claude Code's (the owner, 2026-10-22: "C:\Proje…ClaudeCodeUI"):
+ *  where it lies up to its last folder, and that last folder's name, which stays. Pure, so a test reads it. */
+export declare function splitMiddle(text: string): [string, string];
+/** Words cut in the middle where their room ends (the owner, 2026-10-22: a folder's location "shortened in the middle,
+ *  as Claude"): the sheet gives way in the first part, with its "…", and keeps the last folder's name - so it is cut the
+ *  same with no browser to measure it (the House theme document). Its whole under the pointer when, and only when, it is
+ *  cut, measured as it shows and as its box changes. */
+export declare function Middle({ text, className }: {
+    text: string;
+    className?: string;
+}): import("react").JSX.Element;
+
 // ---- colour-code ----
 export interface Hsva {
     h: number;
@@ -2067,22 +2143,6 @@ export declare function toHex({ h, s, v, a }: Hsva): string;
 // ---- faces ----
 /** Every face by its name, in the order the list shows them: the robot, the men, the women. */
 export declare const FACES: Readonly<Record<string, string>>;
-
-// ---- whole ----
-/** Measured as the words show, as their box changes, and again as the pointer comes to them (a font that arrived late
- *  widens the words in a box that keeps its size). A `title` the page gives stands instead. */
-export declare function Whole({ title, onMouseEnter, children, ...r }: ComponentProps<'span'>): import("react").JSX.Element;
-/** A place on disk in two parts, for a cut in the middle as Claude Code's (the owner, 2026-10-22: "C:\Proje…ClaudeCodeUI"):
- *  where it lies up to its last folder, and that last folder's name, which stays. Pure, so a test reads it. */
-export declare function splitMiddle(text: string): [string, string];
-/** Words cut in the middle where their room ends (the owner, 2026-10-22: a folder's location "shortened in the middle,
- *  as Claude"): the sheet gives way in the first part, with its "…", and keeps the last folder's name - so it is cut the
- *  same with no browser to measure it (the House theme document). Its whole under the pointer when, and only when, it is
- *  cut, measured as it shows and as its box changes. */
-export declare function Middle({ text, className }: {
-    text: string;
-    className?: string;
-}): import("react").JSX.Element;
 
 // ---- pop-press ----
 export interface Spot {
