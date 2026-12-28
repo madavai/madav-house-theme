@@ -1,6 +1,6 @@
 Madav is one design, the Madav House theme: eight rules, one file of values, one closed set of objects. Every Madav screen is composed from the objects; a screen never sets a colour, a font, a size, a corner, a shadow or motion of its own. Build with the objects in the bundle and name tokens; never write a value.
 
-This system mirrors the code. For now it is ahead of Madav's own screens by five looks, on the owner's word of 27 December 2026: lighter menus and windows in the dark face, the card under the pointer, the table, the chart style, and the pulse and counting figure. They stand in the madavai repository on the branch `claude/house-theme-from-studio` and reach Madav when it is merged; until then a publishing from its main would take them out again. The values are written in one place, `packages/ui/src/design/tokens.json` in the madavai repository, and the design changes only there, on the owner's word. A value edited here does not change the code, and the component previews keep the code's own values.
+This system mirrors the code. For now it is ahead of Madav's own screens by twelve looks, on the owner's word of 27 and 28 December 2026: lighter menus and windows in the dark face, the card under the pointer, the table, the chart style, the pulse and counting figure; more chart forms, the full-width page, a card with a preview, filters in words, the gallery window, the press that fills the screen with a large window, and the phone's sheet. They stand in the madavai repository on the branch `claude/house-theme-from-studio` and reach Madav when it is merged; until then a publishing from its main would take them out again. The values are written in one place, `packages/ui/src/design/tokens.json` in the madavai repository, and the design changes only there, on the owner's word. A value edited here does not change the code, and the component previews keep the code's own values.
 
 ## Content fundamentals
 
@@ -74,7 +74,7 @@ One ease (`ease`) and two speeds (`fast` for a tint or an edge, `normal` for a f
 
 ## The objects
 
-A screen is composed only from the objects, grouped as the reference groups them: Buttons, Chips, Fields, ModelList, ThemeColoursAndWords, Marks, Faces, TestPieces, Words, CardsRowsTables, Dashboard, Progress, Transcript, AgentMessages, Frame, SessionPanel, WaitingCard, and Phone. Each card under Components shows the reference's own examples; `components/index.d.ts` lists every object's props. A part with no object is not drawn: say what is missing.
+A screen is composed only from the objects, grouped as the reference groups them: Buttons, Chips, Fields, ModelList, ThemeColoursAndWords, Marks, Faces, TestPieces, Words, CardsRowsTables, Dashboard, DashboardPage, GalleryWindow, Progress, Transcript, AgentMessages, Frame, SessionPanel, WaitingCard, and Phone. Each card under Components shows the reference's own examples; `components/index.d.ts` lists every object's props. A part with no object is not drawn: say what is missing.
 
 To use them in a page, load `components/bundle.css`, then `components/bundle.js`. The bundle sets `window.Madav` and carries its own React:
 

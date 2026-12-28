@@ -366,6 +366,17 @@ export declare const TileName: ({ className, ...r }: ComponentProps<"span">) => 
  *  measured as it shows, as its box changes, and again as the pointer comes to it (a font that arrived late re-wraps
  *  the words inside a box that keeps its size). */
 export declare function TileSub({ className, title, children, onMouseEnter, ...r }: ComponentProps<'span'>): import("react").JSX.Element;
+/** What a document looks like, under its name (the owner, 28 Dec 2026, his yes to "for documents only"; the pick in a gallery window too, as he was shown): its first page
+ *  (`src`), or its first figures (`figures`, up to four, as lying bars, highest first), or - with neither yet, or a picture
+ *  that does not load - what the page says instead (its children). One shape in every card, so a grid stays even; a list
+ *  leaves it out. `label` says what it shows to a screen reader. */
+export declare function TileShow({ src, figures, format, label, children }: {
+    src?: string;
+    figures?: ReadonlyArray<readonly [string, number]>;
+    format?: (v: number) => string;
+    label: string;
+    children?: ReactNode;
+}): import("react").JSX.Element;
 export declare const TileChips: ({ className, ...r }: ComponentProps<"div">) => import("react").JSX.Element;
 export declare const TileFoot: ({ className, ...r }: ComponentProps<"div">) => import("react").JSX.Element;
 /** The grid of cards; `list`: the same cards one to a row in one box - what a tile holds, on one line, or, where that no
@@ -408,6 +419,24 @@ export interface ViewsProps {
  *  its words. While the page holds words it stands open with them (the owner, 2026-10-31: "Yes, like the app"): back from a
  *  row's details the list is still narrowed and says why, the keyboard down until the box is pressed. */
 export declare function Views({ of, none, filter, filtering, sort, look, onLook, search }: ViewsProps): import("react").JSX.Element | null;
+/** One filter: its name, what is chosen in words, `on` while it narrows, and its menu's rows. */
+export interface FilterWord {
+    id: string;
+    name: string;
+    value: string;
+    on?: boolean;
+    menu: ReactNode;
+}
+/** A dashboard's or a table's filters said in words, in a row under the page's head (the owner, 28 Dec 2026: "Build it as
+ *  pictured"): each a press with its quiet name and what is chosen ("Year All"), opening its menu ("All" its first row, the
+ *  ✓ on the chosen), on the accent edge while it narrows (`on`); at the end a + whose menu holds the filters not shown
+ *  (`add`). With no room the row wraps. A page has these or the Filter glyph of `Views`, never both; a page of cards and a
+ *  phone page keep the glyph. */
+export declare function Filters({ of, items, add }: {
+    of: string;
+    items: ReadonlyArray<FilterWord>;
+    add?: ReactNode;
+}): import("react").JSX.Element;
 
 // ---- panel ----
 export type PageProps = Omit<ComponentProps<'div'>, 'title'> & {
@@ -416,17 +445,20 @@ export type PageProps = Omit<ComponentProps<'div'>, 'title'> & {
     embed?: boolean;
 } & ({
     small?: false;
+    full?: boolean;
     sub?: ReactNode;
     tail?: ReactNode;
 } | {
     small: true;
+    full?: never;
     sub?: never;
     tail?: never;
 });
 /** Every page: `title` and `sub` say what it is, `tail` holds its one main button, `under` its page tabs, its search,
  *  or both, the tabs first; the children are its sections. `embed` lays the same column inside another page (no scroll, no padding).
+ *  `full`: a dashboard's or a table's page, as wide as its window (the owner, 28 Dec 2026) - never one you read.
  *  `small`: a phone page - its title small under its top row, no line under it, its presses in that row (`PageBar`). */
-export declare function Page({ title, sub, tail, small, under, embed, className, children, ...rest }: PageProps): import("react").JSX.Element;
+export declare function Page({ title, sub, tail, small, under, embed, full, className, children, ...rest }: PageProps): import("react").JSX.Element;
 export type SectionProps = Omit<ComponentProps<'section'>, 'title'> & {
     title?: ReactNode;
     sub?: ReactNode;
@@ -815,6 +847,11 @@ export interface DropdownProps extends Omit<ComponentProps<'details'>, 'children
  *  it; `boxed` stands an icon trigger on the box (the top bar's ⋮), `accent` in the accent as IconButton's; `on` the chosen look while what it sets is in force (a Filter while a filter is on; a dial's words in the accent: a bare `Select`); `still` keeps an icon trigger's glyph upright while its menu is open (the phone's laptop press: the owner, 2026-10-30, "only fix the laptop button"); `disabled` keeps it shut; `at` stands the open menu at a point instead of under
  *  its trigger (a right-click: Li). In a `Field` with no `label` of its own, the Field's label names it, as a `Select`. */
 export declare function Dropdown({ trigger, right, up, wide, as, label, labelledBy, disabled, at, boxed, accent, on, still, opener, title, children, className, triggerClassName, onToggle, ...rest }: DropdownProps): import("react").JSX.Element;
+/** The sheet standing in the flow, for the reference page alone (no phone stands there): never a page's piece. */
+export declare const SheetStop: ({ title, children }: {
+    title: string;
+    children: ReactNode;
+}) => import("react").JSX.Element;
 /** A menu standing at a point with nothing drawn to open it: a right-click, or the keyboard's menu key, on a link in
  *  writing (`Prose` `linkMenu`; the source developer, madavai 2026-11-19, taken unedited on the owner's word of 23 Nov 2026: "a real right-click on the path, as Claude Code does"). Its rows
  *  only, floating at `at` as every menu (`float.ts`); the arrows walk it round its ends, a digit picks its row, Escape,
@@ -1058,15 +1095,20 @@ export interface PopProps extends Omit<ComponentProps<'dialog'>, 'title'> {
     dock?: boolean;
     folded?: boolean;
     behind?: number;
+    held?: boolean;
     keys?: boolean;
 }
 /** `inline` shows the pop in the page's flow (the Foundations page); `dock` docks it (above); otherwise it is modal
  *  while `open`. In the flow it rests as every box does (.at-box); only the modal one floats. Docked, its keys act only
  *  while the keyboard is inside it - it never takes the keyboard on its own: Escape calls `onClose` (an Escape inside
  *  an open menu in it is the menu's alone, rule 8), Ctrl+Enter presses its main button, and with `keys` a digit presses
- *  that button of its foot, unless the keyboard is in a field it types in. */
-export declare function Pop({ open, onClose, title, size, actions, inline, tail, count, start, dock, folded, behind, keys, className, children, onKeyDown, ...rest }: PopProps): import("react").JSX.Element;
-export interface DrawerProps extends Omit<PopProps, 'size' | 'dock' | 'folded' | 'behind' | 'keys' | 'tail' | 'count'> {
+ *  that button of its foot, unless the keyboard is in a field it types in.
+ *  A large one on the computer (the owner, 28 Dec 2026: "go with your recommendation") holds two presses at its head's
+ *  end: the first fills the window and brings it back, the second closes it, as the foot's own Close does where a page has
+ *  one. Its head and its foot stay, its body alone scrolls; it opens at its own size, the keyboard on what it holds. Escape
+ *  goes one step at a time: an open menu in it, then back from filling the window, then the window itself. */
+export declare function Pop({ open, onClose, title, size, actions, inline, tail, count, start, dock, folded, behind, held, keys, className, children, onKeyDown, onCancel, ...rest }: PopProps): import("react").JSX.Element;
+export interface DrawerProps extends Omit<PopProps, 'size' | 'dock' | 'folded' | 'behind' | 'held' | 'keys' | 'tail' | 'count'> {
     sub?: ReactNode;
     menu?: ReactNode;
     tabs?: ReactNode;
@@ -1364,12 +1406,14 @@ export declare const countsUp: (figure: string, words: string) => boolean;
 export declare function Stat({ name, figure, unit, change, trend, notice, failed, onClick, title, className }: StatProps): import("react").JSX.Element;
 
 // ---- chart ----
+/** `line`: over bars side by side, this series is a line (a target, last year); the bars' figures stand down while it shows. */
 export interface ChartSeries {
     name: string;
     values: ReadonlyArray<number | null>;
+    line?: boolean;
 }
 export interface ChartProps {
-    kind: 'line' | 'area' | 'bars' | 'stacked';
+    kind: 'line' | 'area' | 'bars' | 'stacked' | 'ranked';
     labels: ReadonlyArray<string>;
     series: ReadonlyArray<ChartSeries>;
     label: string;
@@ -1392,7 +1436,7 @@ export declare function roomyTop(max: number): {
     top: number;
     step: number;
 };
-export declare function Chart({ kind, labels, series, label, of, format, reading, failed, empty, spark, className }: ChartProps): import("react").JSX.Element;
+export declare function Chart(props: ChartProps): import("react").JSX.Element;
 /** A run of points as one smooth curve that passes through each and never past them: between two figures it stays between
  *  them (a monotone cubic - Fritsch and Carlson, 1980), so no hill or dip stands that the figures do not hold. */
 export declare function curve(p: ReadonlyArray<readonly [number, number]>): string;
@@ -2056,6 +2100,12 @@ export interface Box {
 export declare function closes(down: Spot | null, up: Spot, box: Box): boolean;
 /** The text field the pop opened on has its words selected, so typing replaces them. True when it selected. */
 export declare function selectField(at: Element | null): boolean;
+/** What the pop opens on: where the browser put the keyboard, but never its head's own presses (fill the window, ×) - then the
+ *  first thing it holds (an Editor's words too), else its foot's first press. Null when the keyboard is not in it. */
+export declare function pastHead(d: Element): Element | null;
+/** The keyboard back to what opened a pop that its page took away still open (a pop shut first is the browser's own): once
+ *  it is gone, and only if nothing else has taken it. */
+export declare function handBack(to: HTMLElement | null): void;
 
 // ---- writer-engine ----
 export type WriterDo = 'bold' | 'italic' | 'heading' | 'quote' | 'bullets' | 'numbers' | 'link';
