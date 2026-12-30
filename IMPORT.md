@@ -8,7 +8,7 @@ and wants it added to their account exactly as it is. This is a file-for-file im
 - `project/` - a complete design system in the layout of Claude's "Design System" Artifact type: `README.md`,
   `tokens.json`, `house-theme-book.md`, `components/` (the bundle, its stylesheet, its types, a README and a
   `preview.html` per component, the cover), `fonts/`, `brand/`, `assets/Logos/` and the index `design-system.json`.
-  87 files.
+  93 files.
 - `START-HERE.txt` and this file - instructions only. Do not publish them.
 
 ## Steps
@@ -23,14 +23,14 @@ and wants it added to their account exactly as it is. This is a file-for-file im
    - in `assetGroups.Logos.files`, replace the `blob` of `m.png` and of `wordmark.png` with the new ids (the ids in
      the file belong to another account and do not exist here);
    - set `title` to the artifact's title, `createdOnFiles.at` to now, and `lastChange` to
-     `{"by": <the person>, "at": <now>, "via": <the surface you run in>, "note": "Imported from the theme's zip file (theme as of 2026-12-28)."}`;
+     `{"by": <the person>, "at": <now>, "via": <the surface you run in>, "note": "Imported from the theme's zip file (theme as of 2026-12-30)."}`;
    - keep every other key.
 5. Publish every other file under `project/` to the new artifact at the same path, byte for byte: the text files, the
    five `.woff2` fonts and the three licence texts under `fonts/`, and the four files under `brand/`. The two logo
    PNGs go as the uploads of step 3, not as plain files. Send the index last, as the type's instructions say.
 6. Change nothing else. Do not rewrite, restyle, shorten, rename, re-token or "improve" any file, and do not add a
    `tokens.css` or a `manifest.json`: the page writes those itself.
-7. Check before you report: list the new artifact's files and its assets. Expect 85 files under `project/` and 2
+7. Check before you report: list the new artifact's files and its assets. Expect 91 files under `project/` and 2
    uploaded assets. Name any file that did not go and why.
 8. Give the person the link. Say plainly that setting it as their default design system is their own step, and
    where to do it if you can see where.
