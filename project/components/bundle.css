@@ -1,4 +1,4 @@
-/* Madav House theme - the code's own sheets, unchanged, in index.css's order (packages/ui/src/design): tokens.css, base.css (its @font-face rules left to the system's fonts), then every object; last, foundations.css, which only places the reference page's examples. Values here are the code's (units of --scale, colour mixes): they stand over the same names in tokens.css. */
+/* Madav House theme - the code's own sheets, unchanged, in index.css's order (packages/ui/src/design): tokens.css, base.css (its @font-face rules left to the system's fonts), then every object; last, foundations.css and foundations-editor.css, which only place the reference page's examples. Values here are the code's (units of --scale, colour mixes): they stand over the same names in tokens.css. */
 
 /* ---- tokens.css ---- */
 /* tokens.css - generated from tokens.json by scripts/tokens.mjs; never edited by hand. */
@@ -1053,6 +1053,36 @@ button.at-avatar:hover { border-color: var(--accent); }
 .at-dd.wide > .at-menu { width: 100%; max-width: none; }
 
 
+/* ---- objects/datagrid.css ---- */
+/* datagrid.css - the look of a data sheet: a shaded head and row numbers that stay put, cells between hairlines at the list
+   row's height, the chosen range on the accent tint in one frame with its small corner, its foot. */
+.at-grid { display: flex; flex-direction: column; min-width: 0; min-height: 0; overflow: hidden; }
+.at-grid-body { flex: 1 1 auto; min-height: 0; overflow: auto; outline-offset: -2px; font-size: var(--size-small); line-height: var(--line-tight); }
+:is(.at-grid-head, .at-grid-row) { display: flex; width: max-content; min-width: 100%; }
+.at-grid-head { position: sticky; top: 0; z-index: 1; }
+.at-grid-none { padding: var(--space-4); }
+:is(.at-grid-h, .at-grid-c) { position: relative; flex: none; display: flex; align-items: center; gap: var(--space-1); width: calc(var(--tab-width) * var(--text-zoom)); height: var(--list-row); padding: 0 var(--space-2); border: 0 solid var(--line); border-width: 0 1px 1px 0; }
+:is(.at-grid-h, .at-grid-c).s { width: calc(var(--tab-width) * 0.75 * var(--text-zoom)); } :is(.at-grid-h, .at-grid-c).l { width: calc(var(--field-width) * var(--text-zoom)); }
+:is(.at-grid-h, .at-grid-head > .at-grid-n) { height: var(--control); background: linear-gradient(transparent, var(--tint)), var(--panel); border-bottom-color: var(--line-strong); font-weight: var(--weight-medium); color: var(--text-2); }
+:is(.at-grid-h, .at-grid-row > .at-grid-n).at { background: linear-gradient(var(--accent-tint), var(--accent-tint)), var(--panel); color: var(--text); }
+.at-grid .at-grid-h.sorted { color: var(--accent); }
+.at-grid-l { color: var(--text-3); }
+.at-grid-h > .at-dd { margin: 0 calc(-1 * var(--space-2)) 0 auto; }
+.at-grid-h .icon-btn { min-width: var(--list-row); height: var(--list-row); padding: 0; }
+.at-grid-n { position: sticky; left: 0; z-index: 1; flex: none; display: grid; place-items: center; width: calc(var(--editor-gutter) * var(--text-zoom)); border: 0 solid var(--line-strong); border-width: 0 1px 1px 0; border-bottom-color: var(--line); background: linear-gradient(var(--tint), var(--tint)), var(--panel); color: var(--text-3); }
+.at-grid-c.still { color: var(--text-2); }
+.at-grid-c.num { justify-content: flex-end; font-variant-numeric: lining-nums tabular-nums; }
+.at-grid-t { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.at-grid-c.in:not(.here) { background: var(--accent-tint); }
+.at-grid-c.in::after { content: ""; position: absolute; inset: -1px 0 0 -1px; border: 0 solid var(--accent); pointer-events: none; }
+.at-grid-c.top::after { border-top-width: 2px; } .at-grid-c.low::after { border-bottom-width: 2px; } .at-grid-c.fore::after { border-left-width: 2px; } .at-grid-c.aft::after { border-right-width: 2px; }
+.at-grid-corner { position: absolute; z-index: 1; right: calc(-1 * var(--space-half)); bottom: calc(-1 * var(--space-half)); width: var(--dot); height: var(--dot); border: 1px solid var(--panel); background: var(--accent); }
+.at-grid-foot { flex: none; display: flex; align-items: center; gap: var(--space-3); min-height: var(--list-row); padding: 0 var(--space-3); border-top: 1px solid var(--line-strong); white-space: nowrap; font-size: var(--size-small); color: var(--text-2); }
+.at-grid-foot > b { font-weight: var(--weight-medium); color: var(--text); }
+.at-grid-said { flex: 1 1 0; min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+.at-grid-end { display: inline-flex; gap: var(--space-4); }
+
+
 /* ---- objects/picker.css ---- */
 /* picker.css - the model picker: a button or a dial opens a menu, a small page centred. Inside: the head
    (search, provider, filters - or two menus, Provider and Capability, "n of m" at the search's end) over the list, a
@@ -1719,6 +1749,19 @@ button.at-diffview-line:is(:hover, :active) { background: var(--accent-tint); }
 .at-qr { flex: none; display: block; width: var(--tab-width); max-width: 100%; }
 
 
+/* ---- objects/stage.css ---- */
+/* stage.css - an editor's ground: the page centred on the canvas, whole or at its zoom; over it, drawn, the chosen thing's
+   frame, its square handles and the guides, in the accent a step deeper so they read on a white page and a black one. */
+.at-stage { container-type: size; display: grid; place-items: safe center; min-width: 0; min-height: 0; overflow: auto; padding: var(--space-5); background: var(--canvas); }
+.at-stage-page { position: relative; border-radius: 0; }
+.at-stage-size { max-width: none; } .at-stage.fit .at-stage-size { width: auto; height: auto; max-width: calc(100cqw - 2px); max-height: calc(100cqh - 2px); }
+.at-stage-in { position: absolute; inset: 0; overflow: hidden; }
+.at-stage-marks { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; fill: none; stroke: var(--accent-down); }
+.at-stage-marks * { vector-effect: non-scaling-stroke; }
+.at-stage-marks rect { stroke-width: 2px; }
+.at-stage-marks path { stroke-linecap: square; } .at-stage-marks .edge { stroke-width: var(--dot); } .at-stage-marks .fill { stroke: var(--plate); stroke-width: var(--space-1); }
+
+
 /* ---- objects/welcome.css ---- */
 /* welcome.css - the sign-in page (Welcome), always in the dark face: Madav's side on the canvas with the V2 website's
    glow, the sign-in on the panel, side by side or a band over it; on a touch screen both heights at --touch. */
@@ -1771,6 +1814,24 @@ button.at-diffview-line:is(:hover, :active) { background: var(--accent-tint); }
 .fnd-icons { flex-wrap: wrap-reverse; } .fnd-icons > .fnd-pick { max-width: none; }   /* with no room beside it, the chosen icon stands over the search */
 .fnd-grid { height: calc(var(--pane-tall) * 0.8); overflow-y: auto; padding: var(--space-1); }
 .fnd-props { display: flex; flex-direction: column; gap: var(--space-2); width: 100%; max-width: var(--session-panel); }
+
+
+/* ---- foundations-editor.css (its editor examples: places only) ---- */
+/* foundations-editor.css - where an editor's examples stand on the reference (foundations-large.tsx). Every look is the objects'. */
+.fne-canvas { display: flex; flex-wrap: wrap-reverse; gap: var(--space-4); }   /* in a narrow window the page stands over its list */
+.fne-canvas > * { height: calc(var(--pane-tall) * 1.1); }
+.fne-canvas > .fne-pages { flex: 0 0 var(--pane-short); }
+.fne-canvas > :last-child { flex: 1 1 var(--pane-min); }
+.fne-pages { min-height: 0; overflow-y: auto; display: flex; flex-direction: column; gap: var(--space-2); padding: var(--space-1); }
+.fne-pages > * { flex: none; }
+.fne-sheet { display: grid; height: calc(var(--list-row) * 15); }
+.fne-whole { height: calc(var(--pane-tall) * 1.8); min-width: 0; overflow: auto; }
+.fne-window { display: flex; flex-direction: column; gap: var(--space-4); height: 100%; min-width: calc(var(--column) * 1.1); padding: var(--space-4); }
+.fne-body { flex: 1 1 0; min-height: 0; display: grid; grid-template-columns: var(--pane-short) minmax(0, 1fr) var(--session-panel); gap: var(--space-4); }
+.fne-mid { min-width: 0; min-height: 0; display: grid; grid-template-rows: minmax(0, 1fr) calc(var(--pane-short) * 1.1) auto; gap: var(--space-3); }
+.fne-low { min-width: 0; min-height: 0; display: grid; }
+.fne-side { min-height: 0; overflow-y: auto; padding: var(--space-1); }
+.fne-small { display: grid; height: calc(var(--list-row) * 6); }
 
 /* ---- one example in a card (the design system only) ---- */
 .fnd-one { min-width: 0; }

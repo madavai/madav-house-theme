@@ -1568,6 +1568,73 @@ export declare function QrCode({ value, src, label, className }: {
     className?: string;
 }): import("react").JSX.Element;
 
+// ---- stage ----
+export interface StageMark {
+    label: string;
+    x: number;
+    y: number;
+    w: number;
+    h: number;
+}
+export interface StageProps {
+    label: string;
+    w: number;
+    h: number;
+    zoom?: number;
+    held?: StageMark;
+    guides?: ReadonlyArray<{
+        x: number;
+    } | {
+        y: number;
+    }>;
+    children: ReactNode;
+}
+/** `zoom` in percent; none fits the page in the ground whole. `held`: the chosen thing, in a frame with eight square handles,
+ *  drawings all; its `label` says which it is to a screen reader. Every mark keeps its thickness at every zoom. On a phone the
+ *  page alone is drawn. */
+export declare function Stage({ label, w, h, zoom, held, guides, children }: StageProps): import("react").JSX.Element;
+
+// ---- datagrid ----
+/** `sort` and `filtering` are the marks of what the page did; `menu` holds the rows of the menu behind its ▾ (none, no ▾);
+ *  `readOnly`: its cells only show, in the second ink. */
+export interface GridColumn {
+    id: string;
+    name: string;
+    width?: 's' | 'm' | 'l';
+    num?: boolean;
+    sort?: 'up' | 'down';
+    filtering?: boolean;
+    readOnly?: boolean;
+    menu?: ReactNode;
+}
+/** The chosen cells, counted from 0 over the whole sheet: one cell, or a range from its first to its last; `at` is the cell in
+ *  it that stays plain, the first one unless said. */
+export interface GridChosen {
+    r0: number;
+    c0: number;
+    r1?: number;
+    c1?: number;
+    at?: {
+        r: number;
+        c: number;
+    };
+}
+export interface DataGridProps {
+    label: string;
+    columns: ReadonlyArray<GridColumn>;
+    rows: ReadonlyArray<ReadonlyArray<string>>;
+    first?: number;
+    chosen?: GridChosen;
+    typed?: string;
+    says?: string;
+    foot?: ReactNode;
+    empty?: string;
+}
+/** `rows`: the values to draw, a row an array, the first of them numbered `first`. `typed`: what stands in the chosen cell while
+ *  it is typed in - the sheet's edge in the accent, no corner. The foot names what is chosen ("D3:E6"), then `says` in the page's
+ *  words, and at its end `foot`. `empty` is said when there are no rows. A table of records to read is `Table`. */
+export declare function DataGrid({ label, columns, rows, first, chosen, typed, says, foot, empty }: DataGridProps): import("react").JSX.Element;
+
 // ---- welcome ----
 /** `top`: a line at the sign-in side's top right (New to Madav? and its press); `foot`: the page's foot (the terms, the ©). */
 export declare function Welcome({ title, line, top, foot, children, className }: {
