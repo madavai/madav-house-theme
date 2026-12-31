@@ -1054,8 +1054,8 @@ button.at-avatar:hover { border-color: var(--accent); }
 
 
 /* ---- objects/datagrid.css ---- */
-/* datagrid.css - the look of a data sheet: a shaded head and row numbers that stay put, cells between hairlines at the list
-   row's height, the chosen range on the accent tint in one frame with its small corner, its foot. */
+/* datagrid.css - the look of a data sheet: its head and row numbers stay put, the chosen range on the accent tint in one
+   frame with its corner, its foot. */
 .at-grid { display: flex; flex-direction: column; min-width: 0; min-height: 0; overflow: hidden; }
 .at-grid-body { flex: 1 1 auto; min-height: 0; overflow: auto; outline-offset: -2px; font-size: var(--size-small); line-height: var(--line-tight); }
 :is(.at-grid-head, .at-grid-row) { display: flex; width: max-content; min-width: 100%; }
@@ -1075,6 +1075,7 @@ button.at-avatar:hover { border-color: var(--accent); }
 .at-grid-t { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .at-grid-c.in:not(.here) { background: var(--accent-tint); }
 .at-grid-c.in::after { content: ""; position: absolute; inset: -1px 0 0 -1px; border: 0 solid var(--accent); pointer-events: none; }
+.at-grid-n + .in::after { left: 0; } .at-grid-head + div > .in::after { top: 0; }
 .at-grid-c.top::after { border-top-width: 2px; } .at-grid-c.low::after { border-bottom-width: 2px; } .at-grid-c.fore::after { border-left-width: 2px; } .at-grid-c.aft::after { border-right-width: 2px; }
 .at-grid-corner { position: absolute; z-index: 1; right: calc(-1 * var(--space-half)); bottom: calc(-1 * var(--space-half)); width: var(--dot); height: var(--dot); border: 1px solid var(--panel); background: var(--accent); }
 .at-grid-foot { flex: none; display: flex; align-items: center; gap: var(--space-3); min-height: var(--list-row); padding: 0 var(--space-3); border-top: 1px solid var(--line-strong); white-space: nowrap; font-size: var(--size-small); color: var(--text-2); }
