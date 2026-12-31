@@ -1,5 +1,5 @@
 MADAV HOUSE THEME - a design system for Claude
-Theme as of 30 December 2026.
+Theme as of 31 December 2026.
 
 WHAT THIS FILE IS
 The whole Madav House theme in the form Claude keeps a design system in:
@@ -32,4 +32,4 @@ GOOD TO KNOW
   and a later change to the theme in the code needs a new copy of this
   file.
 - The colours, sizes, style sheets, the rule book and the live examples
-  are as the code had them on 30 December 2026.
+  are as the code had them on 31 December 2026.
